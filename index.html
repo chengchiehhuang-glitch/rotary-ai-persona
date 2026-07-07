@@ -3,229 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>新社員 AI 人物誌</title>
+<title>扶輪人物誌 THE PROFILE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   :root{
-    --navy:#0F1D38; --navy-2:#16294c; --navy-3:#1e3560;
-    --gold:#D4A548; --gold-soft:#e8c47e; --gold-dim:rgba(212,165,72,.35);
-    --ivory:#F5EFE2; --ivory-dim:rgba(245,239,226,.62);
-    --paper:#F3F1EC; --paper-2:#ECE8DF; --card:#FFFFFF;
-    --ink:#1c2740; --ink-soft:#54617e; --ink-faint:#8b94a9; --line:#DFDACE;
+    --paper:#F6F1E7; --paper2:#EFE8D8; --paper3:#E6DDC8;
+    --ink:#211E19; --ink-soft:#57503F; --ink-faint:#8C8470; --line:#D9D0BA; --hair:#C7BC9F;
+    --rust:#A6432A; --rust-dk:#8A3320;
     --serif:"Noto Serif TC","Songti TC",serif;
     --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0}
-  body{background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.7; -webkit-font-smoothing:antialiased}
+  body{background:var(--paper2); color:var(--ink); font-family:var(--sans);
+    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased}
   .view{display:none; min-height:100dvh}
   .view.on{display:block}
-  .shell{max-width:560px; margin:0 auto; padding:20px 18px 48px}
+  .shell{max-width:580px; margin:0 auto; padding:20px 18px 52px}
   button{font-family:var(--sans); cursor:pointer}
+  .sc-label{font-size:11px; letter-spacing:.34em; font-weight:700; text-transform:uppercase}
 
-  /* ---------- landing ---------- */
-  #viewHome{background:var(--navy); color:var(--ivory); position:relative; overflow:hidden}
-  #homeArt{position:absolute; inset:0; width:100%; height:100%; display:block}
-  .home-inner{position:relative; z-index:2; min-height:100dvh; display:flex; flex-direction:column;
-    justify-content:center; max-width:560px; margin:0 auto; padding:48px 28px}
-  .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.32em;
-    color:var(--gold-soft); font-weight:600}
-  .badge::before{content:""; width:26px; height:1px; background:var(--gold)}
-  .home-inner h1{font-family:var(--serif); font-weight:900; font-size:clamp(38px,11vw,54px);
-    line-height:1.22; margin:18px 0 14px; letter-spacing:.04em}
-  .home-inner h1 em{font-style:normal; color:var(--gold)}
-  .home-lede{color:var(--ivory-dim); font-size:15.5px; max-width:26em; margin:0 0 34px}
-  .cta{display:inline-flex; align-items:center; justify-content:center; gap:10px;
-    background:var(--gold); color:#231803; border:none; border-radius:999px;
-    font-size:17px; font-weight:800; padding:16px 34px; letter-spacing:.08em;
-    box-shadow:0 10px 30px rgba(212,165,72,.35)}
-  .cta:active{transform:translateY(1px)}
-  .home-meta{margin-top:26px; font-size:12.5px; color:var(--ivory-dim)}
-  .home-meta b{color:var(--gold-soft); font-weight:600}
+  /* ============ LANDING ============ */
+  #viewHome{background:var(--paper)}
+  .home-in{min-height:100dvh; max-width:580px; margin:0 auto; padding:40px 26px 44px;
+    display:flex; flex-direction:column}
+  .mast-rule{border-top:3px solid var(--ink); border-bottom:1px solid var(--ink); height:6px}
+  .home-head{display:flex; justify-content:space-between; align-items:center; padding:12px 2px;
+    font-size:11px; letter-spacing:.28em; color:var(--ink-soft); font-weight:700}
+  .home-mid{flex:1; display:flex; flex-direction:column; justify-content:center; padding:34px 0}
+  .home-mid .eng{font-family:var(--serif); font-style:italic; font-size:15px; color:var(--rust); letter-spacing:.06em}
+  .home-mid h1{font-family:var(--serif); font-weight:900; font-size:clamp(64px,19vw,96px);
+    line-height:1.08; margin:10px 0 0; letter-spacing:.02em}
+  .home-mid .sub{font-family:var(--serif); font-size:17px; color:var(--ink-soft);
+    margin:22px 0 0; line-height:2; max-width:23em}
+  .home-mid .sub b{color:var(--ink); font-weight:700}
+  .coverlines{margin:26px 0 0; padding:16px 0; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+    font-size:13px; color:var(--ink-soft); letter-spacing:.12em; line-height:2}
+  .coverlines em{font-style:normal; color:var(--rust); font-weight:700}
+  .cta{margin-top:32px; align-self:flex-start; background:var(--rust); color:#FBF6EB; border:none;
+    font-family:var(--serif); font-size:18px; font-weight:700; padding:17px 44px;
+    letter-spacing:.3em; box-shadow:4px 4px 0 var(--ink)}
+  .cta:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+  .home-foot{font-size:12px; color:var(--ink-faint); letter-spacing:.06em; line-height:1.9}
+  .home-foot b{color:var(--ink-soft)}
 
-  /* ---------- wizard ---------- */
-  .topbar{position:sticky; top:0; z-index:5; background:color-mix(in srgb,var(--paper) 88%, transparent);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
-  .topbar-in{max-width:560px; margin:0 auto; padding:12px 18px 10px}
-  .top-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
-  .top-title{font-family:var(--serif); font-weight:700; font-size:15px; letter-spacing:.12em}
-  .top-step{font-size:12px; color:var(--ink-faint); font-variant-numeric:tabular-nums}
-  .prog{height:4px; background:var(--paper-2); border-radius:4px; margin-top:9px; overflow:hidden}
-  .prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),#b8842a); border-radius:4px;
-    transition:width .35s ease}
-  .step-head{margin:26px 2px 4px}
-  .step-kicker{font-size:12px; letter-spacing:.3em; color:#a07a25; font-weight:700}
-  .step-title{font-family:var(--serif); font-size:24px; font-weight:900; margin:6px 0 4px; letter-spacing:.03em}
-  .step-desc{font-size:13.5px; color:var(--ink-soft); margin:0}
-  .fld{background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:16px 16px 15px; margin-top:14px; box-shadow:0 1px 2px rgba(28,39,64,.04)}
-  .fld-label{font-size:15.5px; font-weight:700; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
-  .fld-label .must{font-size:11px; color:#a07a25; background:#f6ead0; border-radius:6px; padding:1px 7px; font-weight:800}
-  .fld-label .lim{font-size:11.5px; color:var(--ink-faint); font-weight:500}
-  .fld-hint{font-size:12.5px; color:var(--ink-faint); margin:3px 0 0}
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
-  .chip{border:1.5px solid var(--line); background:var(--paper); color:var(--ink-soft);
-    border-radius:999px; padding:8px 15px; font-size:14px; font-weight:600; transition:all .12s ease}
-  .chip.on{background:var(--navy); border-color:var(--navy); color:var(--ivory)}
-  .chip.on::before{content:"✓ "; color:var(--gold-soft)}
+  /* ============ WIZARD ============ */
+  #viewWizard{background:var(--paper2)}
+  .topbar{position:sticky; top:0; z-index:6; background:rgba(246,241,231,.94);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:580px; margin:0 auto; padding:13px 18px 11px}
+  .top-row{display:flex; align-items:baseline; justify-content:space-between}
+  .top-title{font-family:var(--serif); font-weight:900; font-size:16px; letter-spacing:.24em}
+  .top-step{font-size:13px; color:var(--ink-faint); font-variant-numeric:tabular-nums}
+  .prog{height:3px; background:var(--paper3); margin-top:10px}
+  .prog i{display:block; height:100%; background:var(--rust); transition:width .4s ease}
+  .step-head{margin:30px 2px 6px; padding-bottom:14px; border-bottom:2px solid var(--ink)}
+  .step-kick{font-size:12px; letter-spacing:.3em; color:var(--rust); font-weight:800}
+  .step-title{font-family:var(--serif); font-size:27px; font-weight:900; margin:6px 0 0; letter-spacing:.05em}
+  .step-desc{font-size:14px; color:var(--ink-soft); margin:5px 0 0}
+  .fld{background:var(--paper); border:1px solid var(--line); border-radius:4px;
+    padding:18px 17px 17px; margin-top:15px}
+  .fld-label{font-size:18px; font-weight:700; font-family:var(--serif); letter-spacing:.02em;
+    display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .fld-label .must{font-size:11px; font-family:var(--sans); color:#FBF6EB; background:var(--rust);
+    padding:2px 8px; font-weight:700; letter-spacing:.14em}
+  .fld-label .lim{font-size:12px; font-family:var(--sans); color:var(--ink-faint); font-weight:500}
+  .fld-hint{font-size:13px; color:var(--ink-faint); margin:4px 0 0}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:13px}
+  .chip{border:1px solid var(--hair); background:var(--paper); color:var(--ink-soft);
+    border-radius:3px; padding:10px 16px; font-size:15.5px; font-weight:600; transition:all .12s ease}
+  .chip.on{background:var(--ink); border-color:var(--ink); color:var(--paper);
+    box-shadow:2px 2px 0 var(--rust)}
   input[type=text], textarea, select{
-    width:100%; margin-top:12px; border:1.5px solid var(--line); border-radius:12px;
-    background:var(--paper); color:var(--ink); font-family:var(--sans);
-    font-size:16px; padding:12px 14px; outline:none}
-  input[type=text]:focus, textarea:focus, select:focus{border-color:var(--gold); background:#fff}
-  textarea{min-height:88px; resize:vertical; line-height:1.7}
-  select{appearance:none; -webkit-appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2354617e' stroke-width='2' fill='none'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 14px center}
-  .scale-wrap{margin-top:14px}
-  .scale-poles{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft); font-weight:600}
-  .scale-dots{display:flex; justify-content:space-between; margin-top:8px; padding:0 6px}
-  .sdot{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line); background:var(--paper);
-    color:var(--ink-faint); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center}
-  .sdot.on{background:var(--gold); border-color:var(--gold); color:#231803; transform:scale(1.08)}
+    width:100%; margin-top:13px; border:none; border-bottom:2px solid var(--hair); border-radius:0;
+    background:transparent; color:var(--ink); font-family:var(--serif);
+    font-size:18px; padding:10px 2px; outline:none}
+  input[type=text]:focus, textarea:focus, select:focus{border-bottom-color:var(--rust)}
+  textarea{min-height:92px; resize:vertical; line-height:1.8; border:1px solid var(--hair); padding:12px 14px; background:var(--paper)}
+  select{appearance:none; -webkit-appearance:none; border:1px solid var(--hair); padding:12px 14px; background:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2357503F' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 15px center; font-family:var(--sans); font-size:16px}
+  .scale-wrap{margin-top:15px}
+  .scale-poles{display:flex; justify-content:space-between; font-size:13.5px; color:var(--ink-soft); font-weight:700}
+  .scale-dots{display:flex; justify-content:space-between; margin-top:9px; padding:0 4px}
+  .sdot{width:48px; height:48px; border-radius:50%; border:1px solid var(--hair); background:var(--paper);
+    color:var(--ink-faint); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center}
+  .sdot.on{background:var(--rust); border-color:var(--rust-dk); color:#FBF6EB; transform:scale(1.1)}
   .other-in{display:none}
   .other-in.show{display:block}
-  .photo-row{display:flex; align-items:center; gap:14px; margin-top:12px}
-  .photo-prev{width:74px; height:74px; border-radius:50%; background:var(--paper-2); border:2px dashed var(--line);
-    display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none; font-size:24px; color:var(--ink-faint)}
+  .photo-row{display:flex; align-items:center; gap:15px; margin-top:13px}
+  .photo-prev{width:86px; height:86px; background:var(--paper2); border:1px solid var(--hair);
+    display:flex; align-items:center; justify-content:center; overflow:hidden; flex:none;
+    font-size:26px; color:var(--ink-faint)}
   .photo-prev img{width:100%; height:100%; object-fit:cover}
-  .photo-btn{border:1.5px solid var(--navy); color:var(--navy); background:transparent;
-    border-radius:999px; padding:9px 18px; font-size:14px; font-weight:700}
-  .navi{display:flex; gap:10px; margin-top:24px}
-  .btn{flex:1; border-radius:14px; font-size:16px; font-weight:800; padding:15px 10px; border:none; letter-spacing:.06em}
-  .btn-back{background:var(--paper-2); color:var(--ink-soft); flex:0 0 30%}
-  .btn-next{background:var(--navy); color:var(--ivory)}
-  .btn-gen{background:linear-gradient(120deg,var(--gold),#b8842a); color:#231803}
-  .wiz-note{text-align:center; font-size:12px; color:var(--ink-faint); margin-top:14px}
+  .photo-btn{border:1px solid var(--ink); color:var(--ink); background:transparent;
+    padding:10px 20px; font-size:15px; font-weight:700}
+  .navi{display:flex; gap:10px; margin-top:26px}
+  .btn{flex:1; font-size:17px; font-weight:800; padding:16px 10px; border:none;
+    letter-spacing:.18em; font-family:var(--serif)}
+  .btn-back{background:var(--paper3); color:var(--ink-soft); flex:0 0 30%}
+  .btn-next{background:var(--ink); color:var(--paper)}
+  .btn-gen{background:var(--rust); color:#FBF6EB; box-shadow:4px 4px 0 var(--ink)}
+  .wiz-note{text-align:center; font-size:12.5px; color:var(--ink-faint); margin-top:15px}
 
-  /* ---------- loading ---------- */
-  #viewLoading{background:var(--navy); color:var(--ivory)}
-  .load-inner{min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:40px 24px}
-  .load-ring{width:74px; height:74px; border-radius:50%; border:3px solid var(--gold-dim);
-    border-top-color:var(--gold); animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .load-msg{font-family:var(--serif); font-size:19px; font-weight:700; margin-top:28px; letter-spacing:.1em; min-height:1.6em}
-  .load-sub{font-size:13px; color:var(--ivory-dim); margin-top:6px}
+  /* ============ LOADING ============ */
+  #viewLoading{background:var(--paper)}
+  .load-in{min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:40px 24px}
+  .load-mast{font-family:var(--serif); font-weight:900; font-size:34px; letter-spacing:.3em}
+  .load-bar{width:min(70vw,300px); height:2px; background:var(--paper3); margin-top:30px; position:relative; overflow:hidden}
+  .load-bar i{position:absolute; inset:0; background:var(--rust); transform-origin:left; animation:lb 1.4s ease-in-out infinite}
+  @keyframes lb{0%{transform:scaleX(0)}55%{transform:scaleX(1); transform-origin:left}56%{transform-origin:right}100%{transform:scaleX(0); transform-origin:right}}
+  .load-msg{font-family:var(--serif); font-size:17px; margin-top:26px; letter-spacing:.3em; color:var(--ink-soft); min-height:1.6em}
 
-  /* ---------- deck ---------- */
-  #viewDeck{background:#0a1425}
-  .deck-top{max-width:560px; margin:0 auto; padding:16px 18px 4px; display:flex;
-    justify-content:space-between; align-items:center; color:var(--ivory-dim); font-size:13px}
-  .deck-top b{color:var(--gold-soft); font-family:var(--serif); letter-spacing:.14em}
-  .deck-strip{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:16px;
-    padding:14px 24px 8px; scrollbar-width:none}
-  .deck-strip::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 min(86vw,400px); scroll-snap-align:center; aspect-ratio:3/4.35;
-    background:var(--navy); border-radius:22px; overflow:hidden; position:relative;
-    color:var(--ivory); box-shadow:0 18px 50px rgba(0,0,0,.5); border:1px solid rgba(212,165,72,.22)}
-  .slide-pad{position:absolute; inset:0; padding:26px 24px; display:flex; flex-direction:column}
-  .s-kick{font-size:10.5px; letter-spacing:.34em; color:var(--gold-soft); font-weight:700}
-  .s-kick::after{content:""; display:block; width:26px; height:1px; background:var(--gold); margin-top:8px}
-  .s-title{font-family:var(--serif); font-weight:900; font-size:23px; margin:12px 0 0; letter-spacing:.05em; line-height:1.3}
-  .s-body{flex:1; display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:0}
-  .s-foot{font-size:10px; letter-spacing:.22em; color:rgba(245,239,226,.4); display:flex; justify-content:space-between}
-  .tagrow{display:flex; flex-wrap:wrap; gap:7px}
-  .tag{border:1px solid var(--gold-dim); color:var(--gold-soft); border-radius:999px;
-    font-size:12px; padding:4px 12px; letter-spacing:.06em}
-  .tag.fill{background:var(--gold); color:#231803; border-color:var(--gold); font-weight:700}
-  .kv{font-size:13px; color:var(--ivory-dim)}
-  .kv b{color:var(--ivory); font-weight:700}
-  .bigquote{font-family:var(--serif); font-size:19px; font-weight:700; line-height:1.75; letter-spacing:.03em}
-  .bigquote::before{content:"「"; color:var(--gold)}
-  .bigquote::after{content:"」"; color:var(--gold)}
-  .sect{border-top:1px solid rgba(245,239,226,.14); padding-top:10px}
-  .sect h4{margin:0 0 6px; font-size:11px; letter-spacing:.26em; color:var(--gold-soft); font-weight:700}
-  .cover-art{position:absolute; inset:0; width:100%; height:100%}
-  .cover-veil{position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,29,56,0) 30%,rgba(10,18,37,.88) 78%)}
-  .cover-pad{position:absolute; inset:0; padding:26px 24px; display:flex; flex-direction:column; justify-content:flex-end}
-  .cover-photo{width:92px; height:92px; border-radius:50%; overflow:hidden; border:2.5px solid var(--gold);
-    box-shadow:0 8px 26px rgba(0,0,0,.45); margin-bottom:14px; background:var(--navy-2)}
-  .cover-photo img{width:100%; height:100%; object-fit:cover}
-  .cover-name{font-family:var(--serif); font-weight:900; font-size:36px; letter-spacing:.08em; line-height:1.2}
-  .cover-nick{color:var(--gold-soft); font-size:15px; letter-spacing:.2em; margin-top:2px}
-  .cover-meta{font-size:12px; color:var(--ivory-dim); margin-top:10px; letter-spacing:.08em}
-  .radar-box{display:flex; justify-content:center}
-  .radar-box canvas{width:min(72vw,300px); height:auto}
-  .deck-dots{display:flex; justify-content:center; gap:7px; padding:10px 0 4px}
-  .ddot{width:7px; height:7px; border-radius:50%; background:rgba(245,239,226,.25); transition:all .2s}
-  .ddot.on{background:var(--gold); width:20px; border-radius:4px}
-  .deck-tools{max-width:560px; margin:0 auto; padding:10px 18px 44px; display:flex; flex-wrap:wrap; gap:10px}
-  .tool{flex:1 1 45%; border-radius:13px; border:1px solid rgba(212,165,72,.4); background:transparent;
-    color:var(--gold-soft); font-size:14px; font-weight:700; padding:13px 8px; letter-spacing:.04em}
-  .tool.main{background:var(--gold); color:#231803; border-color:var(--gold)}
-  .tool.ghost{border-color:rgba(245,239,226,.22); color:var(--ivory-dim)}
+  /* ============ MAGAZINE ============ */
+  #viewMag{background:var(--paper2)}
+  .mag-wrap{max-width:580px; margin:0 auto}
+  .mag{background:var(--paper); box-shadow:0 0 60px rgba(33,30,25,.12)}
+
+  /* cover */
+  .mg-cover{padding:34px 28px 38px}
+  .mg-cover .mast-rule{margin-bottom:12px}
+  .mast-row{display:flex; justify-content:space-between; align-items:baseline;
+    font-size:11px; letter-spacing:.24em; color:var(--ink-soft); font-weight:700}
+  .mast-title{text-align:center; font-family:var(--serif); font-weight:900;
+    font-size:clamp(46px,13vw,64px); letter-spacing:.28em; margin:18px 0 4px; padding-left:.28em}
+  .mast-eng{text-align:center; font-family:var(--serif); font-style:italic;
+    font-size:13px; color:var(--rust); letter-spacing:.2em}
+  .cover-photo-box{margin:24px 0 0; border:1px solid var(--ink); padding:10px; background:#fff}
+  .cover-photo-box .ph{aspect-ratio:4/4.6; overflow:hidden; display:flex; align-items:center;
+    justify-content:center; background:var(--paper2)}
+  .cover-photo-box img{width:100%; height:100%; object-fit:cover; filter:saturate(.92) contrast(1.02)}
+  .cover-mono{font-family:var(--serif); font-weight:900; font-size:110px; color:var(--paper3)}
+  .cover-cap{display:flex; justify-content:space-between; font-size:10.5px; letter-spacing:.2em;
+    color:var(--ink-faint); padding:9px 2px 0}
+  .cover-name{font-family:var(--serif); font-weight:900; font-size:clamp(40px,11vw,54px);
+    line-height:1.2; margin:24px 0 0; letter-spacing:.06em}
+  .cover-nick{font-family:var(--serif); font-style:italic; font-size:19px; color:var(--rust); margin-top:2px}
+  .cover-tag{font-family:var(--serif); font-size:16.5px; color:var(--ink-soft); margin-top:14px; line-height:1.9}
+  .cover-lines{margin-top:20px; border-top:1px solid var(--hair); padding-top:14px;
+    font-size:12.5px; letter-spacing:.14em; color:var(--ink-soft); line-height:2.1}
+  .cover-lines em{font-style:normal; color:var(--rust); font-weight:700}
+
+  /* article commons */
+  .mg-sec{padding:34px 28px; border-top:1px solid var(--line)}
+  .sec-no{display:flex; align-items:baseline; gap:12px; margin-bottom:16px}
+  .sec-no .n{font-family:var(--serif); font-style:italic; font-size:15px; color:var(--rust); font-weight:700}
+  .sec-no .t{font-family:var(--serif); font-weight:900; font-size:23px; letter-spacing:.1em}
+  .sec-no .line{flex:1; border-top:1px solid var(--hair); transform:translateY(-4px)}
+  .body-tx{font-family:var(--serif); font-size:16.5px; line-height:2.1; text-align:justify; color:var(--ink); margin:0}
+  .body-tx+.body-tx{margin-top:14px}
+  .body-tx b{color:var(--rust); font-weight:700}
+  .dropcap::first-letter{font-size:54px; font-weight:900; float:left; line-height:1;
+    padding:6px 10px 0 0; color:var(--rust)}
+  .pull{margin:22px 0 0; padding:18px 0 16px; border-top:2px solid var(--ink); border-bottom:1px solid var(--hair)}
+  .pull p{font-family:var(--serif); font-weight:700; font-size:21px; line-height:1.85; margin:0; letter-spacing:.02em}
+  .pull p::before{content:"「"; color:var(--rust)}
+  .pull p::after{content:"」"; color:var(--rust)}
+  .pull .by{font-size:11.5px; letter-spacing:.24em; color:var(--ink-faint); margin-top:8px}
+
+  /* profile box */
+  .pf-box{border:1px solid var(--ink); margin-top:22px}
+  .pf-h{background:var(--ink); color:var(--paper); font-size:11px; letter-spacing:.34em;
+    font-weight:700; padding:8px 14px}
+  .pf-rows{padding:6px 16px 12px}
+  .pf-row{display:flex; gap:14px; padding:9px 0; border-bottom:1px dotted var(--hair); align-items:baseline}
+  .pf-row:last-child{border-bottom:none}
+  .pf-row .k{flex:0 0 78px; font-size:11px; letter-spacing:.22em; color:var(--ink-faint); font-weight:700}
+  .pf-row .v{font-family:var(--serif); font-size:15.5px; font-weight:600}
+
+  /* spectrum + radar */
+  .spec-list{margin-top:20px; display:flex; flex-direction:column; gap:16px}
+  .spec-item .sp-poles{display:flex; justify-content:space-between; font-size:13px;
+    color:var(--ink-soft); font-weight:700; margin-bottom:6px}
+  .sp-track{height:2px; background:var(--hair); position:relative}
+  .sp-track::before,.sp-track::after{content:""; position:absolute; top:-4px; width:1px; height:10px; background:var(--hair)}
+  .sp-track::before{left:0}
+  .sp-track::after{right:0}
+  .sp-track i{position:absolute; top:50%; width:15px; height:15px; border-radius:50%;
+    background:var(--rust); border:2.5px solid var(--paper); box-shadow:0 0 0 1px var(--rust);
+    transform:translate(-50%,-50%)}
+  .chart-box{display:flex; justify-content:center; margin-top:18px}
+  .chart-box canvas{width:min(76vw,320px); height:auto}
+  .chart-cap{text-align:center; font-size:11px; letter-spacing:.26em; color:var(--ink-faint); margin-top:10px}
+
+  /* editorial lists / tags */
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .tg{border:1px solid var(--hair); color:var(--ink-soft); font-size:13.5px;
+    padding:5px 12px; letter-spacing:.05em}
+  .tg.fill{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .tg.rust{border-color:var(--rust); color:var(--rust); font-weight:700}
+  .two-col{display:flex; gap:18px; margin-top:18px}
+  .two-col>div{flex:1}
+  .col-h{font-size:11px; letter-spacing:.3em; font-weight:800; color:var(--rust); margin-bottom:8px}
+
+  /* Q&A */
+  .qa-list{margin-top:18px}
+  .qa{padding:13px 0; border-bottom:1px dotted var(--hair); display:flex; gap:14px; align-items:baseline}
+  .qa:last-child{border-bottom:none}
+  .qa .q{flex:0 0 92px; font-size:12px; letter-spacing:.16em; color:var(--ink-faint); font-weight:700}
+  .qa .a{font-family:var(--serif); font-size:16.5px; font-weight:700}
+
+  /* classifieds */
+  .cls-grid{margin-top:20px; border:1px solid var(--ink)}
+  .cls{padding:15px 16px; border-bottom:1px solid var(--hair)}
+  .cls:last-child{border-bottom:none}
+  .cls .cl-k{font-size:11px; letter-spacing:.3em; color:var(--rust); font-weight:800}
+  .cls .cl-v{font-family:var(--serif); font-size:16px; font-weight:600; margin-top:4px; line-height:1.9}
+
+  /* colophon */
+  .colophon{padding:36px 28px 44px; border-top:3px double var(--ink); text-align:center}
+  .colo-quote{font-family:var(--serif); font-weight:900; font-size:23px; line-height:1.9; margin:0; letter-spacing:.04em}
+  .colo-quote::before{content:"「"; color:var(--rust)}
+  .colo-quote::after{content:"」"; color:var(--rust)}
+  .colo-by{font-family:var(--serif); font-style:italic; font-size:14px; color:var(--ink-soft); margin-top:12px}
+  .colo-meta{font-size:10.5px; letter-spacing:.24em; color:var(--ink-faint); margin-top:26px; line-height:2.2}
+
+  /* tools */
+  .tools{max-width:580px; margin:0 auto; padding:22px 18px 50px; display:flex; flex-wrap:wrap; gap:10px}
+  .tool{flex:1 1 46%; border:1px solid var(--ink); background:var(--paper);
+    color:var(--ink); font-size:15px; font-weight:700; padding:14px 8px; letter-spacing:.04em}
+  .tool.main{background:var(--rust); color:#FBF6EB; border-color:var(--rust); box-shadow:3px 3px 0 var(--ink)}
+  .tool.ghost{border-color:var(--hair); color:var(--ink-faint)}
   .tool:disabled{opacity:.45}
-  .toast{position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(80px); z-index:50;
-    background:var(--ivory); color:var(--navy); font-size:14px; font-weight:700; border-radius:999px;
-    padding:11px 22px; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .3s ease; pointer-events:none}
+  .toast{position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(90px); z-index:60;
+    background:var(--ink); color:var(--paper); font-size:15px; font-weight:700;
+    padding:12px 24px; box-shadow:0 12px 34px rgba(0,0,0,.3); transition:transform .3s ease; pointer-events:none}
   .toast.show{transform:translateX(-50%) translateY(0)}
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none!important; transition:none!important}
-  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important} }
   @media print{
     body{background:#fff}
-    .topbar,.deck-top,.deck-dots,.deck-tools,.toast{display:none!important}
-    #viewDeck{background:#fff}
-    .deck-strip{display:block; overflow:visible; padding:0}
-    .slide{page-break-after:always; margin:0 auto 10mm; width:100mm; flex:none; box-shadow:none}
+    .topbar,.tools,.toast{display:none!important}
+    .mg-sec,.mg-cover{page-break-inside:avoid}
   }
 </style>
 </head>
 <body>
 
-<!-- ================= LANDING ================= -->
+<!-- ============ LANDING ============ -->
 <div class="view on" id="viewHome">
-  <canvas id="homeArt"></canvas>
-  <div class="home-inner">
-    <span class="badge">ROTARY&nbsp;CLUB</span>
-    <h1>新社員<br><em>AI 人物誌</em></h1>
-    <p class="home-lede">花 5 分鐘，大多用「點選」回答幾組問題，馬上為你生成一份專屬的個人簡報——讓社友第一眼就認識最真實的你。</p>
-    <div><button class="cta" onclick="startWizard()">開始製作 →</button></div>
-    <p class="home-meta">約 <b>5 分鐘</b> · 幾乎全程點選 · 你的回答與照片<b>只留在你的手機</b>，不會上傳</p>
+  <div class="home-in">
+    <div>
+      <div class="mast-rule"></div>
+      <div class="home-head"><span>ROTARY CLUB</span><span id="homeDate"></span></div>
+    </div>
+    <div class="home-mid">
+      <span class="eng">The Member Profile —</span>
+      <h1>人物誌</h1>
+      <p class="sub">每一位新社員，都值得<b>一期專屬的人物特寫</b>。回答十問（幾乎全程點選，約八分鐘），我們為你編出一本雜誌式的個人專訪——讓社友第一眼，就認識最真實的你。</p>
+      <div class="coverlines">
+        本期內容 ── 人物特寫・性格光譜・<em>事業檔案</em>・生活誌・快問快答・<em>分類廣告</em>
+      </div>
+      <button class="cta" onclick="startWizard()">開始受訪</button>
+    </div>
+    <div class="home-foot">
+      <b>編輯部備註</b>──你的回答與照片只留在你的手機，不上傳伺服器。<br>
+      成刊後可下載長圖或列印，一人一期，僅供社誼交流。
+    </div>
   </div>
 </div>
 
-<!-- ================= WIZARD ================= -->
+<!-- ============ WIZARD ============ -->
 <div class="view" id="viewWizard">
   <div class="topbar"><div class="topbar-in">
-    <div class="top-row"><span class="top-title">新社員 AI 人物誌</span><span class="top-step" id="stepNo"></span></div>
+    <div class="top-row"><span class="top-title">人物誌・專訪</span><span class="top-step" id="stepNo"></span></div>
     <div class="prog"><i id="progBar" style="width:0%"></i></div>
   </div></div>
   <div class="shell">
     <div id="stepHost"></div>
     <div class="navi">
-      <button class="btn btn-back" id="btnBack" onclick="nav(-1)">上一步</button>
-      <button class="btn btn-next" id="btnNext" onclick="nav(1)">下一步</button>
+      <button class="btn btn-back" id="btnBack" onclick="nav(-1)">上一題</button>
+      <button class="btn btn-next" id="btnNext" onclick="nav(1)">下一題</button>
     </div>
-    <p class="wiz-note">答案會自動暫存在這支手機，中途離開再回來也不會不見</p>
+    <p class="wiz-note">答案自動暫存在這支手機，中途離開再回來也不會不見</p>
   </div>
 </div>
 
-<!-- ================= LOADING ================= -->
+<!-- ============ LOADING ============ -->
 <div class="view" id="viewLoading">
-  <div class="load-inner">
-    <div class="load-ring"></div>
-    <div class="load-msg" id="loadMsg">整理你的故事⋯</div>
-    <div class="load-sub">正在生成你的專屬人物誌</div>
+  <div class="load-in">
+    <div class="load-mast">人物誌</div>
+    <div class="load-bar"><i></i></div>
+    <div class="load-msg" id="loadMsg">整理訪談稿⋯</div>
   </div>
 </div>
 
-<!-- ================= DECK ================= -->
-<div class="view" id="viewDeck">
-  <div class="deck-top"><b>PERSONA&nbsp;DECK</b><span>左右滑動翻頁</span></div>
-  <div class="deck-strip" id="deckStrip"></div>
-  <div class="deck-dots" id="deckDots"></div>
-  <div class="deck-tools">
-    <button class="tool main" onclick="exportSlide()">⬇ 下載這一頁（圖片）</button>
-    <button class="tool" onclick="window.print()">🖨 全部列印 / 存 PDF</button>
-    <button class="tool" onclick="copyAnswers()">📋 複製我的回答（回傳社團）</button>
-    <button class="tool ghost" disabled title="即將推出">✨ AI 深度潤飾 · 籌備中</button>
-    <button class="tool ghost" onclick="restart()">↺ 重新填寫</button>
+<!-- ============ MAGAZINE ============ -->
+<div class="view" id="viewMag">
+  <div class="mag-wrap">
+    <div class="mag" id="magDoc"></div>
+    <div class="tools">
+      <button class="tool main" onclick="exportMag()">⬇ 下載本期（長圖）</button>
+      <button class="tool" onclick="window.print()">🖨 列印 / 存 PDF</button>
+      <button class="tool" onclick="copyAnswers()">📋 複製我的回答（回傳社團）</button>
+      <button class="tool ghost" disabled title="即將推出">✦ AI 深度撰稿 · 籌備中</button>
+      <button class="tool ghost" onclick="restart()">↺ 重新填寫</button>
+    </div>
   </div>
 </div>
 
@@ -233,172 +310,180 @@
 
 <script>
 "use strict";
-/* ============================================================
-   新社員 AI 人物誌 — 純前端版
-   所有資料只存在使用者瀏覽器（localStorage），不上傳。
-   ============================================================ */
+/* ==========================================================
+   扶輪人物誌 THE PROFILE v3 — Kinfolk/Monocle 雜誌人物特寫
+   純前端。所有資料只存在使用者瀏覽器，不上傳。
+   ========================================================== */
 
-const CITIES = ["台北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣","海外"];
-const INDUSTRIES = ["製造","貿易與進出口","科技與軟體","金融與保險","不動產與營建","醫療與生技","零售與電商","餐飲與觀光","教育與培訓","媒體與行銷","物流與運輸","農業與食品","法律","會計與財稅","設計與創意","顧問與專業服務","政府與非營利","能源與環保","其他"];
+const CITIES=["台北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣","海外"];
+const INDUSTRIES=["製造","貿易與進出口","科技與軟體","金融與保險","不動產與營建","醫療與生技","零售與電商","餐飲與觀光","教育與培訓","媒體與行銷","物流與運輸","農業與食品","法律","會計與財稅","設計與創意","顧問與專業服務","政府與非營利","能源與環保","其他"];
 
-const STEPS = [
- { kicker:"01 / 關於你", title:"先讓我們認識你", desc:"只有姓名必填，其他都可以之後再補。",
-   fields:[
-    {id:"name",   type:"text",  label:"你的姓名（中文）", must:true, ph:"例：王大明"},
-    {id:"nick",   type:"text",  label:"英文名 / 慣用暱稱", ph:"例：David、阿明"},
-    {id:"photo",  type:"photo", label:"放一張你的照片", hint:"會放在簡報封面。照片只留在你的手機，不會上傳。"},
-    {id:"gen",    type:"chips", label:"你的世代", opts:["1950 前","1951–1960","1961–1970","1971–1980","1981–1990","1991 後"]},
-    {id:"city",   type:"select",label:"主要活動縣市", opts:CITIES},
+const STEPS=[
+ {no:"Q.01",title:"基本檔案",desc:"只有姓名必填，其他都可以之後再補。",fields:[
+  {id:"name",type:"text",label:"你的姓名（中文）",must:true,ph:"例：王大明"},
+  {id:"nick",type:"text",label:"英文名 / 慣用暱稱",ph:"例：David、阿明"},
+  {id:"photo",type:"photo",label:"放一張你的照片",hint:"會成為你這期的雜誌封面。照片只留在你的手機，不上傳。"},
+  {id:"gen",type:"chips",label:"你的世代",max:1,opts:["1950 前","1951–1960","1961–1970","1971–1980","1981–1990","1991 後"]},
+  {id:"city",type:"select",label:"主要活動縣市",opts:CITIES},
  ]},
- { kicker:"02 / 你的故事", title:"你走過的路", desc:"點一點就好，想多說再多說。",
-   fields:[
-    {id:"axis",   type:"chips", label:"你的人生主軸，最像哪幾種？", max:3,
-      opts:["白手創業","接班二代","谷底重生","中年轉型","斜槓多棲","深耕一行","返鄉紮根","海外闖蕩","從職場到創業","公益轉向","專業掛帥"]},
-    {id:"turn",   type:"chips", label:"最貼近你的人生轉捩點？", max:1,
-      opts:["一次創業","一場失敗低谷","健康或家庭變故","一個關鍵決定","遇到貴人","信仰或價值轉變","平順、無大起伏"]},
-    {id:"story",  type:"textarea", label:"想多說一點你的故事嗎？", hint:"選填。2–3 句：當時處境 → 發生什麼 → 帶走什麼。寫了，人物誌會更動人。", ph:"（可跳過）"},
-    {id:"seen",   type:"chips", label:"你最想被社友理解的一面？", max:1, other:true,
-      opts:["我不只是個生意人","我正在轉型 / 交棒","我比外表更感性","我很重家庭","我還在衝刺","我想低調做公益"]},
+ {no:"Q.02",title:"人生軌跡",desc:"點一點就好，想多說再多說。",fields:[
+  {id:"axis",type:"chips",label:"你的人生主軸，最像哪幾種？",max:3,
+   opts:["白手創業","接班二代","谷底重生","中年轉型","斜槓多棲","深耕一行","返鄉紮根","海外闖蕩","從職場到創業","公益轉向","專業掛帥"]},
+  {id:"turn",type:"chips",label:"最貼近你的人生轉捩點？",max:1,
+   opts:["一次創業","一場失敗低谷","健康或家庭變故","一個關鍵決定","遇到貴人","信仰或價值轉變","平順、無大起伏"]},
+  {id:"stage",type:"chips",label:"人生此刻，最像一天裡的哪個時候？",max:1,
+   opts:["破曉——正要開始","日正當中——全力衝刺","午後——穩中求進","華燈初上——換個活法"]},
+  {id:"story",type:"textarea",label:"想多說一點你的故事嗎？",hint:"選填。2–3 句：當時處境 → 發生什麼 → 帶走什麼。寫了，專訪會更動人。",ph:"（可跳過）"},
+  {id:"seen",type:"chips",label:"你最想被社友理解的一面？",max:1,other:true,
+   opts:["我不只是個生意人","我正在轉型 / 交棒","我比外表更感性","我很重家庭","我還在衝刺","我想低調做公益"]},
  ]},
- { kicker:"03 / 個人特質", title:"你的性格光譜", desc:"點最接近你的位置，會畫成你的性格雷達。",
-   fields:[
-    {id:"sc_dec",  type:"scale", label:"我做決策時⋯", lo:"直覺果斷", hi:"分析審慎"},
-    {id:"sc_soc",  type:"scale", label:"面對一群人⋯", lo:"帶動氣氛", hi:"觀察深談"},
-    {id:"sc_ene",  type:"scale", label:"能量來自⋯",   lo:"與人互動", hi:"獨立思考"},
-    {id:"sc_chg",  type:"scale", label:"面對變化⋯",   lo:"擁抱冒險", hi:"穩健可控"},
-    {id:"sc_give", type:"scale", label:"幫助別人不求回報⋯", lo:"先顧好自己", hi:"很自然的習慣"},
-    {id:"friend", type:"chips", label:"朋友眼中的你，最接近？", max:1, other:true,
-      opts:["靠譜穩重","點子王","暖心型","開心果","深思熟慮","行動派","大哥 / 大姊風範"]},
+ {no:"Q.03",title:"性格光譜・上",desc:"點最接近你的位置，會畫成你的性格圖表。",fields:[
+  {id:"sc_dec",type:"scale",label:"我做決策時⋯",lo:"直覺果斷",hi:"分析審慎"},
+  {id:"sc_soc",type:"scale",label:"面對一群人⋯",lo:"帶動氣氛",hi:"觀察深談"},
+  {id:"sc_ene",type:"scale",label:"能量來自⋯",lo:"與人互動",hi:"獨立思考"},
+  {id:"sc_chg",type:"scale",label:"面對變化⋯",lo:"擁抱冒險",hi:"穩健可控"},
  ]},
- { kicker:"04 / 興趣生活", title:"工作以外的你", desc:"這是社友找你搭話的最好切入點。",
-   fields:[
-    {id:"hobby",  type:"chips", label:"最投入的興趣", max:5,
-      opts:["高爾夫","登山健行","路跑","單車","球類運動","健身重訓","品酒","品茶","咖啡","美食探店","烹飪","旅行","攝影","音樂","看展藝文","閱讀","書法水墨","園藝","釣魚","潛水","重機","收藏","桌遊","投資理財","宗教靈修","志工公益","親子共學","寵物"]},
-    {id:"mate",   type:"chips", label:"最近想找伴一起做的事？", max:3,
-      opts:["打球運動","揪飯局","讀書會","旅伴","投資同好","創業討論","親子活動","學新技能","目前沒有"]},
-    {id:"topic",  type:"chips", label:"一聊就停不下來的話題？", max:3,
-      opts:["產業趨勢","投資理財","運動賽事","美食旅遊","教育子女","健康養生","科技與 AI","歷史人文","藝術收藏","時事"]},
+ {no:"Q.04",title:"性格光譜・下",desc:"這四題，最能看出一個人的日常。",fields:[
+  {id:"sc_emo",type:"scale",label:"情感表達⋯",lo:"內斂收心",hi:"有話直說"},
+  {id:"sc_money",type:"scale",label:"金錢觀⋯",lo:"積穀防飢",hi:"會賺也要會花"},
+  {id:"sc_face",type:"scale",label:"排場與面子⋯",lo:"裡子實在就好",hi:"該有的排場要有"},
+  {id:"sc_time",type:"scale",label:"時間觀⋯",lo:"說幾點就幾點",hi:"差不多就好"},
  ]},
- { kicker:"05 / 價值與動機", title:"你相信的事", desc:"",
-   fields:[
-    {id:"belief", type:"chips", label:"最接近你的核心信念？", max:1,
-      opts:["誠信正直，說到做到","不斷成長，永不設限","利他共好，成就他人","務實效率，把事做成","自由自主，走自己的路","家庭為重，穩中求進","創新突破，敢為人先"]},
-    {id:"succ",   type:"chips", label:"你更認同哪一種成功？", max:1,
-      opts:["財富與事業版圖","被人信任與尊敬","內心的平靜自在","對社會有實際貢獻","家人以我為榮","持續自我超越"]},
-    {id:"expect", type:"chips", label:"加入扶輪，最主要的期待？", max:3,
-      opts:["拓展人脈與商機","參與公益回饋社會","結交志同道合朋友","個人成長與視野","學習領導與服務","家庭一起參與","傳承經驗提攜後輩","找個歸屬感"]},
-    {id:"sc_join",type:"scale", label:"願意投入社務的程度⋯", lo:"先參加慢慢來", hi:"願意扛責任"},
+ {no:"Q.05",title:"處世之道",desc:"",fields:[
+  {id:"sc_give",type:"scale",label:"幫助別人不求回報⋯",lo:"先顧好自己",hi:"很自然的習慣"},
+  {id:"belief",type:"chips",label:"最接近你的核心信念？",max:1,
+   opts:["誠信正直，說到做到","不斷成長，永不設限","利他共好，成就他人","務實效率，把事做成","自由自主，走自己的路","家庭為重，穩中求進","創新突破，敢為人先"]},
+  {id:"succ",type:"chips",label:"你更認同哪一種成功？",max:1,
+   opts:["財富與事業版圖","被人信任與尊敬","內心的平靜自在","對社會有實際貢獻","家人以我為榮","持續自我超越"]},
+  {id:"friend",type:"chips",label:"朋友眼中的你，最接近？",max:1,other:true,
+   opts:["靠譜穩重","點子王","暖心型","開心果","深思熟慮","行動派","大哥 / 大姊風範"]},
+  {id:"conflict",type:"chips",label:"遇到衝突，你通常⋯",max:1,
+   opts:["正面溝通講清楚","以和為貴先退一步","冷處理，交給時間","找個公道人來評理"]},
+  {id:"loss",type:"chips",label:"關於吃虧⋯",max:1,
+   opts:["吃虧就是佔便宜","親兄弟明算帳","看對象決定"]},
  ]},
- { kicker:"06 / 專業名片", title:"事業上的你", desc:"讓社友知道，什麼時候該來找你。",
-   fields:[
-    {id:"ind",    type:"select",label:"主要產業別", opts:INDUSTRIES},
-    {id:"role",   type:"chips", label:"你的角色定位", max:1,
-      opts:["企業負責人 / 創辦人","二代接班","高階主管","中階主管","專業人士（師字輩）","自由工作者","投資人","退休 / 半退休"]},
-    {id:"title",  type:"text",  label:"完整職稱（選填）", ph:"例：浤康國際 負責人"},
-    {id:"skill",  type:"chips", label:"最拿手、可以「教別人」的能力", max:5,
-      opts:["經營管理","策略規劃","財務與募資","業務銷售","行銷與品牌","國際貿易","供應鏈採購","生產製程","研發技術","數位轉型","AI 與自動化","人資組織","法務合約","投資理財","房地產","公關媒體","演講培訓","專案管理","設計美學","客戶關係","跨文化溝通"]},
-    {id:"punch",  type:"text",  label:"一句話，你最被看重的專業價值（選填）", ph:"例：我能把卡住的產線救回來"},
-    {id:"yrs",    type:"chips", label:"專業資歷", max:1, opts:["10 年以下","10–20 年","20–30 年","30 年以上"]},
+ {no:"Q.06",title:"生活誌",desc:"社友找你搭話的最好切入點。",fields:[
+  {id:"hobby",type:"chips",label:"最投入的興趣",max:5,
+   opts:["高爾夫","登山健行","路跑","單車","球類運動","健身重訓","品酒","品茶","咖啡","美食探店","烹飪","旅行","攝影","音樂","看展藝文","閱讀","書法水墨","園藝","釣魚","潛水","重機","收藏","桌遊","投資理財","宗教靈修","志工公益","親子共學","寵物"]},
+  {id:"mate",type:"chips",label:"最近想找伴一起做的事？",max:3,
+   opts:["打球運動","揪飯局","讀書會","旅伴","投資同好","創業討論","親子活動","學新技能","目前沒有"]},
+  {id:"topic",type:"chips",label:"一聊就停不下來的話題？",max:3,
+   opts:["產業趨勢","投資理財","運動賽事","美食旅遊","教育子女","健康養生","科技與 AI","歷史人文","藝術收藏","時事"]},
+  {id:"wine",type:"chips",label:"酒量自評⋯",max:1,opts:["千杯不醉","小酌怡情","淺嚐即止","滴酒不沾"]},
+  {id:"song",type:"chips",label:"KTV 裡的你⋯",max:1,opts:["麥霸擔當","被點才唱","專業觀眾"]},
  ]},
- { kicker:"07 / 資源交流", title:"互相幫得上忙的地方", desc:"",
-   fields:[
-    {id:"give",   type:"chips", label:"你能為社友提供？", max:4,
-      opts:["產業人脈引薦","通路與客戶","供應商管道","資金與投資","專業諮詢","技術研發支援","場地設備","行銷曝光","人才推薦","海外跨境資源","補助法規門路","經驗傳承"]},
-    {id:"want",   type:"chips", label:"你目前最希望獲得？", max:3,
-      opts:["產業人脈引薦","通路與客戶","供應商管道","資金與投資","專業諮詢","技術研發支援","場地設備","行銷曝光","人才推薦","海外跨境資源","補助法規門路","經驗傳承","還在觀望"]},
+ {no:"Q.07",title:"事業檔案",desc:"讓社友知道，什麼時候該來找你。",fields:[
+  {id:"ind",type:"select",label:"主要產業別",opts:INDUSTRIES},
+  {id:"role",type:"chips",label:"你的角色定位",max:1,
+   opts:["企業負責人 / 創辦人","二代接班","高階主管","中階主管","專業人士（師字輩）","自由工作者","投資人","退休 / 半退休"]},
+  {id:"title",type:"text",label:"完整職稱（選填）",ph:"例：浤康國際 負責人"},
+  {id:"yrs",type:"chips",label:"專業資歷",max:1,opts:["10 年以下","10–20 年","20–30 年","30 年以上"]},
+  {id:"bizNow",type:"chips",label:"事業現況，最像⋯",max:1,
+   opts:["開疆闢土","穩坐江山","準備傳承","二次創業","半退休雲遊"]},
+  {id:"skill",type:"chips",label:"最拿手、可以「教別人」的能力",max:5,
+   opts:["經營管理","策略規劃","財務與募資","業務銷售","行銷與品牌","國際貿易","供應鏈採購","生產製程","研發技術","數位轉型","AI 與自動化","人資組織","法務合約","投資理財","房地產","公關媒體","演講培訓","專案管理","設計美學","客戶關係","跨文化溝通"]},
+  {id:"punch",type:"text",label:"一句話，你最被看重的專業價值（選填）",ph:"例：我能把卡住的產線救回來"},
  ]},
- { kicker:"08 / 未來與快答", title:"最後一哩路", desc:"點完就可以生成你的人物誌了！",
-   fields:[
-    {id:"goal",   type:"chips", label:"未來 1–3 年的主要目標？", max:2,
-      opts:["事業擴張","跨界轉型","國際化","傳承接班","財務投資","個人成長","身心健康","家庭","公益影響力"]},
-    {id:"goalTxt",type:"text",  label:"想的話，用一句話講具體（選填）", ph:"例：三年內把產品做進日本市場"},
-    {id:"stuck",  type:"chips", label:"目標目前最大的卡點？", max:1,
-      opts:["資金","人脈","人才","技術","時間精力","市場通路","家庭因素","還在摸索"]},
-    {id:"qf1", type:"chips", label:"早起鳥 or 夜貓子？", max:1, opts:["早起鳥","夜貓子","看心情"]},
-    {id:"qf2", type:"chips", label:"放假最想？", max:1, opts:["往山裡跑","往海邊跑","宅在家","出國去","找朋友聚"]},
-    {id:"qf3", type:"chips", label:"談生意更靠？", max:1, opts:["一杯酒的交情","一份完整數據","一次爽快握手"]},
-    {id:"qf4", type:"chips", label:"咖啡 or 茶？", max:1, opts:["咖啡派","茶派","都愛","白開水就好"]},
-    {id:"word",   type:"text",  label:"想對未來社友說一句話（選填）", ph:"會放在你人物誌的最後一頁"},
+ {no:"Q.08",title:"資源交流",desc:"社團之妙，在有無相通。",fields:[
+  {id:"give",type:"chips",label:"你能為社友提供？",max:4,
+   opts:["產業人脈引薦","通路與客戶","供應商管道","資金與投資","專業諮詢","技術研發支援","場地設備","行銷曝光","人才推薦","海外跨境資源","補助法規門路","經驗傳承"]},
+  {id:"want",type:"chips",label:"你目前最希望獲得？",max:3,
+   opts:["產業人脈引薦","通路與客戶","供應商管道","資金與投資","專業諮詢","技術研發支援","場地設備","行銷曝光","人才推薦","海外跨境資源","補助法規門路","經驗傳承","還在觀望"]},
+ ]},
+ {no:"Q.09",title:"扶輪之緣",desc:"",fields:[
+  {id:"expect",type:"chips",label:"加入扶輪，最主要的期待？",max:3,
+   opts:["拓展人脈與商機","參與公益回饋社會","結交志同道合朋友","個人成長與視野","學習領導與服務","家庭一起參與","傳承經驗提攜後輩","找個歸屬感"]},
+  {id:"why",type:"chips",label:"是什麼契機讓你加入？",max:1,other:true,
+   opts:["朋友邀約","家人是社員","客戶 / 夥伴引薦","想拓展人脈","想參與公益","仰慕某位社友"]},
+  {id:"sc_join",type:"scale",label:"願意投入社務的程度⋯",lo:"先參加慢慢來",hi:"願意扛責任"},
+  {id:"year1",type:"chips",label:"一年後，希望在扶輪裡的自己是？",max:1,
+   opts:["交到幾個真朋友","找到合作機會","更投入服務","願意接任務 / 幹部","事業有拓展","先融入就好"]},
+ ]},
+ {no:"Q.10",title:"未來與快答",desc:"最後一題，答完即可出刊。",fields:[
+  {id:"goal",type:"chips",label:"未來 1–3 年的主要目標？",max:2,
+   opts:["事業擴張","跨界轉型","國際化","傳承接班","財務投資","個人成長","身心健康","家庭","公益影響力"]},
+  {id:"goalTxt",type:"text",label:"想的話，用一句話講具體（選填）",ph:"例：三年內把產品做進日本市場"},
+  {id:"stuck",type:"chips",label:"目標目前最大的卡點？",max:1,
+   opts:["資金","人脈","人才","技術","時間精力","市場通路","家庭因素","還在摸索"]},
+  {id:"qf1",type:"chips",label:"早起鳥 or 夜貓子？",max:1,opts:["早起鳥","夜貓子","看心情"]},
+  {id:"qf2",type:"chips",label:"放假最想？",max:1,opts:["往山裡跑","往海邊跑","宅在家","出國去","找朋友聚"]},
+  {id:"qf3",type:"chips",label:"談生意更靠？",max:1,opts:["一杯酒的交情","一份完整數據","一次爽快握手"]},
+  {id:"qf4",type:"chips",label:"咖啡 or 茶？",max:1,opts:["咖啡派","茶派","都愛","白開水就好"]},
+  {id:"qf5",type:"chips",label:"出差旅行，你是？",max:1,opts:["行程排好排滿","隨興隨走","交給別人安排"]},
+  {id:"word",type:"text",label:"想對未來社友說一句話（選填）",ph:"會落在你這期的封底"},
  ]},
 ];
 
-/* ---------------- state ---------------- */
-let S = {}; let cur = 0;
-try{ S = JSON.parse(localStorage.getItem("persona") || "{}"); }catch(e){ S = {}; }
-const save = () => { try{ localStorage.setItem("persona", JSON.stringify(S)); }catch(e){} };
-const $  = s => document.querySelector(s);
-const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
+/* ---------- state ---------- */
+let S={}; let cur=0;
+try{ S=JSON.parse(localStorage.getItem("persona3")||"{}"); }catch(e){ S={}; }
+const save=()=>{ try{ localStorage.setItem("persona3",JSON.stringify(S)); }catch(e){} };
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pick=(a,fb)=>Array.isArray(a)&&a.length?a[0]:(fb||"");
+const list=a=>Array.isArray(a)?a:[];
+const sc=id=>S[id]||3;
 function show(id){ document.querySelectorAll(".view").forEach(v=>v.classList.remove("on")); $(id).classList.add("on"); window.scrollTo(0,0); }
-
-/* ---------------- wizard render ---------------- */
-function startWizard(){ show("#viewWizard"); renderStep(); }
-
-function renderStep(){
-  const st = STEPS[cur];
-  $("#stepNo").textContent = (cur+1) + " / " + STEPS.length;
-  $("#progBar").style.width = ((cur+1)/STEPS.length*100) + "%";
-  let h = `<div class="step-head"><div class="step-kicker">${esc(st.kicker)}</div>
-    <h2 class="step-title">${esc(st.title)}</h2>
-    ${st.desc?`<p class="step-desc">${esc(st.desc)}</p>`:""}</div>`;
-  for(const f of st.fields){ h += fieldHTML(f); }
-  $("#stepHost").innerHTML = h;
-  // wire events
-  for(const f of st.fields){ wireField(f); }
-  $("#btnBack").style.display = cur===0 ? "none" : "";
-  const last = cur===STEPS.length-1;
-  const nx = $("#btnNext");
-  nx.textContent = last ? "✦ 生成我的人物誌" : "下一步";
-  nx.className = "btn " + (last?"btn-gen":"btn-next");
+function rng(seedStr){
+  let h=1779033703^seedStr.length;
+  for(let i=0;i<seedStr.length;i++){ h=Math.imul(h^seedStr.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
+  return function(){ h=Math.imul(h^(h>>>16),2246822507); h=Math.imul(h^(h>>>13),3266489909); h^=h>>>16; return (h>>>0)/4294967296; };
 }
 
+/* ---------- wizard engine ---------- */
+function startWizard(){ show("#viewWizard"); renderStep(); }
+function renderStep(){
+  const st=STEPS[cur];
+  $("#stepNo").textContent=(cur+1)+" / "+STEPS.length;
+  $("#progBar").style.width=((cur+1)/STEPS.length*100)+"%";
+  let h=`<div class="step-head"><div class="step-kick">${esc(st.no)}</div>
+    <h2 class="step-title">${esc(st.title)}</h2>
+    ${st.desc?`<p class="step-desc">${esc(st.desc)}</p>`:""}</div>`;
+  for(const f of st.fields) h+=fieldHTML(f);
+  $("#stepHost").innerHTML=h;
+  for(const f of st.fields) wireField(f);
+  $("#btnBack").style.display=cur===0?"none":"";
+  const last=cur===STEPS.length-1, nx=$("#btnNext");
+  nx.textContent=last?"出　刊":"下一題";
+  nx.className="btn "+(last?"btn-gen":"btn-next");
+}
 function fieldHTML(f){
-  const v = S[f.id];
-  let inner = "";
-  const lim = f.max>1 ? `<span class="lim">最多 ${f.max} 項</span>` : (f.max===1?`<span class="lim">單選</span>`:"");
+  const v=S[f.id]; let inner="";
+  const lim=f.max>1?`<span class="lim">最多 ${f.max} 項</span>`:(f.max===1?`<span class="lim">單選</span>`:"");
   if(f.type==="chips"){
-    inner = `<div class="chips" id="c_${f.id}">` +
-      f.opts.map(o=>`<button type="button" class="chip${Array.isArray(v)&&v.includes(o)?" on":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("") +
-      (f.other?`<button type="button" class="chip${S[f.id+"_other"]!=null?" on":""}" data-v="__other">其他…</button>`:"") +
-      `</div>` +
+    inner=`<div class="chips" id="c_${f.id}">`+
+      f.opts.map(o=>`<button type="button" class="chip${Array.isArray(v)&&v.includes(o)?" on":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")+
+      (f.other?`<button type="button" class="chip${S[f.id+"_other"]!=null?" on":""}" data-v="__other">其他…</button>`:"")+`</div>`+
       (f.other?`<div class="other-in${S[f.id+"_other"]!=null?" show":""}" id="o_${f.id}"><input type="text" placeholder="自己填一個" value="${esc(S[f.id+"_other"]||"")}"></div>`:"");
-  }else if(f.type==="text"){
-    inner = `<input type="text" id="i_${f.id}" placeholder="${esc(f.ph||"")}" value="${esc(v||"")}">`;
-  }else if(f.type==="textarea"){
-    inner = `<textarea id="i_${f.id}" placeholder="${esc(f.ph||"")}">${esc(v||"")}</textarea>`;
-  }else if(f.type==="select"){
-    inner = `<select id="i_${f.id}"><option value="">請選擇⋯</option>` +
-      f.opts.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("") + `</select>`;
+  }else if(f.type==="text"){ inner=`<input type="text" id="i_${f.id}" placeholder="${esc(f.ph||"")}" value="${esc(v||"")}">`;
+  }else if(f.type==="textarea"){ inner=`<textarea id="i_${f.id}" placeholder="${esc(f.ph||"")}">${esc(v||"")}</textarea>`;
+  }else if(f.type==="select"){ inner=`<select id="i_${f.id}"><option value="">請選擇⋯</option>`+f.opts.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("")+`</select>`;
   }else if(f.type==="scale"){
-    inner = `<div class="scale-wrap"><div class="scale-poles"><span>${esc(f.lo)}</span><span>${esc(f.hi)}</span></div>
-      <div class="scale-dots" id="c_${f.id}">` +
-      [1,2,3,4,5].map(n=>`<button type="button" class="sdot${v===n?" on":""}" data-v="${n}">${n}</button>`).join("") +
-      `</div></div>`;
+    inner=`<div class="scale-wrap"><div class="scale-poles"><span>${esc(f.lo)}</span><span>${esc(f.hi)}</span></div>
+      <div class="scale-dots" id="c_${f.id}">`+[1,2,3,4,5].map(n=>`<button type="button" class="sdot${v===n?" on":""}" data-v="${n}">${n}</button>`).join("")+`</div></div>`;
   }else if(f.type==="photo"){
-    inner = `<div class="photo-row"><div class="photo-prev" id="pv_photo">${S.photo?`<img src="${S.photo}">`:"👤"}</div>
+    inner=`<div class="photo-row"><div class="photo-prev" id="pv_photo">${S.photo?`<img src="${S.photo}">`:"👤"}</div>
       <button type="button" class="photo-btn" onclick="document.getElementById('f_photo').click()">${S.photo?"換一張":"選擇照片"}</button>
       <input type="file" id="f_photo" accept="image/*" style="display:none"></div>`;
   }
   return `<div class="fld"><div class="fld-label">${esc(f.label)}${f.must?'<span class="must">必填</span>':""}${lim}</div>
     ${f.hint?`<p class="fld-hint">${esc(f.hint)}</p>`:""}${inner}</div>`;
 }
-
 function wireField(f){
   if(f.type==="chips"){
-    const box = $("#c_"+f.id);
+    const box=$("#c_"+f.id);
     box.querySelectorAll(".chip").forEach(ch=>{
-      ch.addEventListener("click", ()=>{
-        const val = ch.dataset.v;
+      ch.addEventListener("click",()=>{
+        const val=ch.dataset.v;
         if(val==="__other"){
-          const o = $("#o_"+f.id);
-          const showing = o.classList.toggle("show");
-          ch.classList.toggle("on", showing);
-          if(!showing){ delete S[f.id+"_other"]; } else { S[f.id+"_other"] = o.querySelector("input").value||""; if(f.max===1){ clearChips(box,ch); S[f.id]=[]; } }
+          const o=$("#o_"+f.id); const showing=o.classList.toggle("show");
+          ch.classList.toggle("on",showing);
+          if(!showing){ delete S[f.id+"_other"]; } else { S[f.id+"_other"]=o.querySelector("input").value||""; if(f.max===1){ clearChips(box,ch); S[f.id]=[]; } }
           save(); return;
         }
-        let arr = Array.isArray(S[f.id]) ? S[f.id].slice() : [];
-        const max = f.max || 99;
-        if(arr.includes(val)){ arr = arr.filter(x=>x!==val); ch.classList.remove("on"); }
+        let arr=Array.isArray(S[f.id])?S[f.id].slice():[];
+        const max=f.max||99;
+        if(arr.includes(val)){ arr=arr.filter(x=>x!==val); ch.classList.remove("on"); }
         else{
           if(max===1){ arr=[val]; clearChips(box,ch); const o=$("#o_"+f.id); if(o){o.classList.remove("show"); box.querySelector('[data-v="__other"]')?.classList.remove("on"); delete S[f.id+"_other"];} }
           else{ if(arr.length>=max){ toast(`最多選 ${max} 項，先取消一個再選`); return; } arr.push(val); }
@@ -407,348 +492,312 @@ function wireField(f){
         S[f.id]=arr; save();
       });
     });
-    const oin = $("#o_"+f.id)?.querySelector("input");
-    if(oin){ oin.addEventListener("input", ()=>{ S[f.id+"_other"]=oin.value; save(); }); }
+    const oin=$("#o_"+f.id)?.querySelector("input");
+    if(oin) oin.addEventListener("input",()=>{ S[f.id+"_other"]=oin.value; save(); });
   }else if(f.type==="scale"){
-    const box = $("#c_"+f.id);
-    box.querySelectorAll(".sdot").forEach(d=>{
-      d.addEventListener("click", ()=>{
-        box.querySelectorAll(".sdot").forEach(x=>x.classList.remove("on"));
-        d.classList.add("on"); S[f.id]=Number(d.dataset.v); save();
-      });
-    });
+    const box=$("#c_"+f.id);
+    box.querySelectorAll(".sdot").forEach(d=>d.addEventListener("click",()=>{
+      box.querySelectorAll(".sdot").forEach(x=>x.classList.remove("on"));
+      d.classList.add("on"); S[f.id]=Number(d.dataset.v); save();
+    }));
   }else if(f.type==="text"||f.type==="textarea"||f.type==="select"){
-    const el = $("#i_"+f.id);
-    el.addEventListener("input", ()=>{ S[f.id]=el.value.trim(); save(); });
+    const el=$("#i_"+f.id);
+    el.addEventListener("input",()=>{ S[f.id]=el.value.trim(); save(); });
     el.addEventListener("change",()=>{ S[f.id]=el.value.trim(); save(); });
   }else if(f.type==="photo"){
-    $("#f_photo").addEventListener("change", e=>{
-      const file = e.target.files[0]; if(!file) return;
-      const rd = new FileReader();
-      rd.onload = ev=>{
-        // downscale to keep localStorage small
-        const img = new Image();
-        img.onload = ()=>{
-          const c = document.createElement("canvas");
-          const m = Math.min(img.width, img.height), sz = Math.min(480, m);
-          c.width = c.height = sz;
-          c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
-          S.photo = c.toDataURL("image/jpeg",.82); save();
-          $("#pv_photo").innerHTML = `<img src="${S.photo}">`;
+    $("#f_photo").addEventListener("change",e=>{
+      const file=e.target.files[0]; if(!file) return;
+      const rd=new FileReader();
+      rd.onload=ev=>{
+        const img=new Image();
+        img.onload=()=>{
+          const c=document.createElement("canvas");
+          const m=Math.min(img.width,img.height);
+          const w=Math.min(720,img.width), hgt=Math.round(w*1.15);
+          c.width=w; c.height=Math.min(hgt,img.height*(w/img.width)*1.15|0||hgt);
+          // 4:4.6 magazine crop
+          const targetRatio=4/4.6;
+          let sw=img.width, sh=img.width/targetRatio;
+          if(sh>img.height){ sh=img.height; sw=sh*targetRatio; }
+          c.width=Math.min(720,sw); c.height=Math.round(c.width/targetRatio);
+          c.getContext("2d").drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,c.width,c.height);
+          S.photo=c.toDataURL("image/jpeg",.85); save();
+          $("#pv_photo").innerHTML=`<img src="${S.photo}">`;
         };
-        img.src = ev.target.result;
+        img.src=ev.target.result;
       };
       rd.readAsDataURL(file);
     });
   }
 }
-function clearChips(box, except){ box.querySelectorAll(".chip").forEach(x=>{ if(x!==except) x.classList.remove("on"); }); }
-
+function clearChips(box,except){ box.querySelectorAll(".chip").forEach(x=>{ if(x!==except) x.classList.remove("on"); }); }
 function nav(d){
-  if(d>0 && cur===0){
-    if(!S.name){ toast("姓名要填喔，其他都可以跳過"); return; }
-  }
-  if(d>0 && cur===STEPS.length-1){ generate(); return; }
-  cur = Math.max(0, Math.min(STEPS.length-1, cur+d));
+  if(d>0&&cur===0&&!S.name){ toast("姓名要填喔，其他都可以跳過"); return; }
+  if(d>0&&cur===STEPS.length-1){ generate(); return; }
+  cur=Math.max(0,Math.min(STEPS.length-1,cur+d));
   renderStep(); window.scrollTo({top:0});
 }
 
-/* ---------------- generate ---------------- */
+/* ==========================================================
+   編輯部（規則式撰稿）
+   ========================================================== */
+const friendText=()=>S.friend_other||pick(S.friend,"");
+const seenText=()=>S.seen_other||pick(S.seen,"");
+const whyText=()=>S.why_other||pick(S.why,"");
+
+function issueNo(){ const r=rng((S.name||"")+"issue"); return String(Math.floor(r()*89)+11).padStart(2,"0"); }
+function dateLine(){ const d=new Date(); return `${d.getFullYear()} 年 ${d.getMonth()+1} 月號`; }
+
+function ledePara(){
+  const nm=S.name||"這位新社員";
+  let p="";
+  const st=pick(S.stage,"");
+  if(st){ const [a,b]=st.split("——"); p+=`人生此刻，${nm}說像「${a}」——${b||""}。`; }
+  const t=pick(S.turn,"");
+  if(S.story){ p+=`談起走過的路，他這麼說：「${S.story}」`; }
+  else if(t&&t!=="平順、無大起伏"){ p+=`走過「${t}」，他把那段路化成今天的養分——${list(S.axis).join("、")||"這段旅程"}，還在繼續。`; }
+  else{ p+=`${list(S.axis).length?list(S.axis).join("、")+"，":""}路走得踏實，一步一步把日子過成想要的樣子。`; }
+  if(seenText()) p+=`而他最想被理解的一面是——<b>${esc(seenText())}</b>。`;
+  return p;
+}
+function traitPara(){
+  const p=[];
+  p.push(sc("sc_dec")<=2?"做事直覺果斷":"凡事先想清楚再出手");
+  p.push(sc("sc_soc")<=2?"在人群裡自帶熱場能量":"習慣先觀察、再深談");
+  p.push(sc("sc_give")>=4?"幫忙不求回報是他的日常":"務實、恩怨分明");
+  const con=pick(S.conflict,"");
+  const CONL={"正面溝通講清楚":"遇到衝突直球對決，不留隔夜仇","以和為貴先退一步":"遇事以和為貴，退一步是修養","冷處理，交給時間":"衝突交給時間化解，冷靜是他的武器","找個公道人來評理":"重公道、信制度"};
+  if(con&&CONL[con]) p.push(CONL[con]);
+  const ls=pick(S.loss,"");
+  if(ls==="吃虧就是佔便宜") p.push("奉「吃虧就是佔便宜」為圭臬");
+  if(ls==="親兄弟明算帳") p.push("帳目分明，親兄弟明算帳");
+  let out=`${S.name||"他"}${p.slice(0,2).join("，")}。${p.slice(2).join("；")}。`;
+  if(friendText()) out+=`朋友給他的註解很簡單——「<b>${esc(friendText())}</b>」。`;
+  return out;
+}
+function careerPara(){
+  const nm=S.name||"他";
+  let p=`${nm}現為<b>${esc(S.title||pick(S.role,"事業經營者"))}</b>`;
+  if(S.ind) p+=`，深耕${esc(S.ind)}`;
+  if(pick(S.yrs)) p+=`，資歷${esc(pick(S.yrs))}`;
+  p+="。";
+  const now=pick(S.bizNow,"");
+  const NOWL={開疆闢土:"事業正值開疆闢土的階段，攻多於守",穩坐江山:"事業穩坐江山，正佈局下一個十年",準備傳承:"正在準備傳承交棒——這門學問，他說比創業還難",二次創業:"正在二次創業，比第一次更清楚自己要什麼","半退休雲遊":"半肩挑事業、半肩挑人生，正是最有餘裕提攜後輩的時候"};
+  if(now&&NOWL[now]) p+=`${NOWL[now]}。`;
+  if(S.punch) p+=`問他最被人看重的專業價值，他的回答很直接：「<b>${esc(S.punch)}</b>」`;
+  return p;
+}
+function rotaryPara(){
+  const nm=S.name||"他";
+  let p="";
+  if(whyText()) p+=`談起入社的契機，是「${esc(whyText())}」。`;
+  if(list(S.expect).length) p+=`${nm}對扶輪的期待，首先是<b>${esc(list(S.expect)[0])}</b>${list(S.expect).length>1?`，也希望${esc(list(S.expect).slice(1).join("、"))}`:""}。`;
+  if(sc("sc_join")>=4) p+=`問到投入程度，他不猶豫——願意接任務、扛責任。`;
+  else if(sc("sc_join")<=2) p+=`他說想先參加、慢慢來，把社團的節奏摸熟。`;
+  if(pick(S.year1)) p+=`一年後想成為什麼樣的社員？「<b>${esc(pick(S.year1))}</b>」，${nm}說。`;
+  return p||`${nm}與扶輪的故事，正要開始。`;
+}
+function futurePara(){
+  const nm=S.name||"他";
+  let p="";
+  if(list(S.goal).length) p+=`未來一到三年，${nm}的主要目標放在<b>${esc(list(S.goal).join("、"))}</b>。`;
+  if(S.goalTxt) p+=`說得具體些：「${esc(S.goalTxt)}」。`;
+  const stuck=pick(S.stuck,"");
+  if(stuck&&stuck!=="還在摸索") p+=`目前最大的卡點在「<b>${esc(stuck)}</b>」——而這，正是社友幫得上忙的地方。`;
+  if(pick(S.succ)) p+=`至於什麼是成功？他選了「${esc(pick(S.succ))}」。`;
+  return p||`${nm}的下一章，值得期待。`;
+}
+
+/* ==========================================================
+   generate + build magazine
+   ========================================================== */
 function generate(){
   save(); show("#viewLoading");
-  const msgs = ["整理你的故事⋯","描繪性格雷達⋯","鋪上專屬視覺⋯","裝訂你的人物誌⋯"];
-  let i = 0; $("#loadMsg").textContent = msgs[0];
-  const t = setInterval(()=>{ i++; if(i<msgs.length) $("#loadMsg").textContent = msgs[i]; }, 650);
-  setTimeout(()=>{ clearInterval(t); buildDeck(); show("#viewDeck"); }, 2700);
+  const msgs=["整理訪談稿⋯","編排版面⋯","校對中⋯","送印⋯"];
+  let i=0; $("#loadMsg").textContent=msgs[0];
+  const t=setInterval(()=>{ i++; if(i<msgs.length) $("#loadMsg").textContent=msgs[i]; },700);
+  setTimeout(()=>{ clearInterval(t); buildMag(); show("#viewMag"); },3000);
 }
 
-/* seeded rng */
-function rng(seedStr){
-  let h = 1779033703 ^ seedStr.length;
-  for(let i=0;i<seedStr.length;i++){ h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353); h = h<<13 | h>>>19; }
-  return function(){ h = Math.imul(h ^ (h>>>16), 2246822507); h = Math.imul(h ^ (h>>>13), 3266489909); h ^= h>>>16; return (h>>>0)/4294967296; };
-}
+function buildMag(){
+  const name=esc(S.name||"新社員");
+  const secs=[];
 
-const pick = (a,fb)=>Array.isArray(a)&&a.length?a[0]:(fb||"");
-const list = a=>Array.isArray(a)?a:[];
-const seenText = ()=> S.seen_other || pick(S.seen,"");
-const friendText = ()=> S.friend_other || pick(S.friend,"");
-
-function traitLine(){
-  const p = [];
-  p.push((S.sc_dec||3)<=2 ? "直覺果斷" : (S.sc_dec||3)>=4 ? "分析審慎" : "剛柔並濟");
-  p.push((S.sc_soc||3)<=2 ? "自帶氣氛" : (S.sc_soc||3)>=4 ? "沉穩深談" : "收放自如");
-  p.push((S.sc_give||3)>=4 ? "樂於利他" : "務實真誠");
-  return p.join(" × ");
-}
-function storyText(){
-  if(S.story) return S.story;
-  const t = pick(S.turn,"");
-  const nm = S.name||"我";
-  if(!t || t==="平順、無大起伏") return `${nm}的路走得踏實——${pick(S.axis,"深耕一行")}，一步一步把日子過成想要的樣子。`;
-  return `走過「${t}」，${nm}把那段路化成今天的養分——${pick(S.axis,"")}的旅程，還在繼續。`;
-}
-
-function buildDeck(){
-  const club = "ROTARY CLUB · " + new Date().getFullYear();
-  const name = esc(S.name||"新社員");
-  const nick = S.nick ? esc(S.nick) : "";
-  const meta = [S.city, S.gen&&pick(S.gen)?pick(S.gen)+" 世代":""].filter(Boolean).map(esc).join("　·　");
-  const slides = [];
-
-  // S1 cover
-  slides.push(`<div class="slide" id="sl0">
-    <canvas class="cover-art" id="coverArt"></canvas><div class="cover-veil"></div>
-    <div class="cover-pad">
-      ${S.photo?`<div class="cover-photo"><img src="${S.photo}"></div>`:""}
-      <div class="s-kick">新社員人物誌</div>
-      <div class="cover-name">${name}</div>
-      ${nick?`<div class="cover-nick">${nick}</div>`:""}
-      <div class="tagrow" style="margin-top:12px">${list(S.axis).map(a=>`<span class="tag fill">${esc(a)}</span>`).join("")}</div>
-      ${meta?`<div class="cover-meta">${meta}</div>`:""}
-    </div></div>`);
-
-  // S2 story
-  slides.push(`<div class="slide"><div class="slide-pad">
-    <div class="s-kick">STORY</div><h3 class="s-title">我走過的路</h3>
-    <div class="s-body">
-      <p class="bigquote">${esc(storyText())}</p>
-      ${pick(S.turn)?`<div class="kv">人生轉捩點 · <b>${esc(pick(S.turn))}</b></div>`:""}
-      ${seenText()?`<div class="sect"><h4>最想被理解的一面</h4><div class="kv"><b>${esc(seenText())}</b></div></div>`:""}
+  /* ---- COVER ---- */
+  secs.push(`<div class="mg-cover">
+    <div class="mast-rule"></div>
+    <div class="mast-row"><span>ROTARY CLUB</span><span>第 ${issueNo()} 期・${dateLine()}</span></div>
+    <div class="mast-title">人物誌</div>
+    <div class="mast-eng">The Member Profile</div>
+    <div class="cover-photo-box">
+      <div class="ph">${S.photo?`<img src="${S.photo}">`:`<span class="cover-mono">${esc((S.name||"人")[0])}</span>`}</div>
+      <div class="cover-cap"><span>NEW MEMBER</span><span>${esc(S.city||"")}</span></div>
     </div>
-    <div class="s-foot"><span>${name}</span><span>${club}</span></div></div></div>`);
+    <div class="cover-name">${name}</div>
+    ${S.nick?`<div class="cover-nick">${esc(S.nick)}</div>`:""}
+    ${pick(S.belief)?`<div class="cover-tag">「${esc(pick(S.belief))}」</div>`:""}
+    <div class="cover-lines">本期人物 ── ${list(S.axis).map(esc).join("・")||"一位值得認識的新朋友"}<br>
+      ${S.ind?`<em>${esc(S.ind)}</em>・`:""}${esc(S.title||pick(S.role,""))}</div>
+  </div>`);
 
-  // S3 radar
-  slides.push(`<div class="slide"><div class="slide-pad">
-    <div class="s-kick">PERSONALITY</div><h3 class="s-title">性格雷達</h3>
-    <div class="s-body">
-      <div class="radar-box"><canvas id="radarCv" width="600" height="520"></canvas></div>
-      <div style="text-align:center">
-        <div class="kv" style="letter-spacing:.1em">${esc(traitLine())}</div>
-        ${friendText()?`<div class="tagrow" style="justify-content:center;margin-top:10px"><span class="tag fill">朋友眼中：${esc(friendText())}</span></div>`:""}
+  /* ---- 01 特寫 ---- */
+  secs.push(`<div class="mg-sec">
+    <div class="sec-no"><span class="n">01</span><span class="t">人物特寫</span><span class="line"></span></div>
+    <p class="body-tx dropcap">${ledePara()}</p>
+    <p class="body-tx">${traitPara()}</p>
+    ${pick(S.turn)?`<div class="tags"><span class="tg rust">轉捩點・${esc(pick(S.turn))}</span>${list(S.axis).map(a=>`<span class="tg">${esc(a)}</span>`).join("")}</div>`:""}
+  </div>`);
+
+  /* ---- 02 性格光譜 ---- */
+  const SPECS=[["直覺果斷","分析審慎","sc_dec"],["帶動氣氛","觀察深談","sc_soc"],["與人互動","獨立思考","sc_ene"],["擁抱冒險","穩健可控","sc_chg"],["內斂收心","有話直說","sc_emo"],["積穀防飢","會賺會花","sc_money"],["裡子實在","排場要緊","sc_face"],["準時如錶","隨緣自在","sc_time"]];
+  secs.push(`<div class="mg-sec">
+    <div class="sec-no"><span class="n">02</span><span class="t">性格光譜</span><span class="line"></span></div>
+    <div class="chart-box"><canvas id="radarCv" width="640" height="540"></canvas></div>
+    <div class="chart-cap">PERSONALITY RADAR・五向指數</div>
+    <div class="spec-list">${SPECS.map(([lo,hi,id])=>`
+      <div class="spec-item"><div class="sp-poles"><span>${lo}</span><span>${hi}</span></div>
+      <div class="sp-track"><i style="left:${((sc(id)-1)/4*92+4)}%"></i></div></div>`).join("")}</div>
+  </div>`);
+
+  /* ---- 03 事業檔案 ---- */
+  secs.push(`<div class="mg-sec">
+    <div class="sec-no"><span class="n">03</span><span class="t">事業檔案</span><span class="line"></span></div>
+    <p class="body-tx">${careerPara()}</p>
+    <div class="pf-box">
+      <div class="pf-h">PROFILE</div>
+      <div class="pf-rows">
+        ${S.ind?`<div class="pf-row"><span class="k">產業</span><span class="v">${esc(S.ind)}</span></div>`:""}
+        ${pick(S.role)?`<div class="pf-row"><span class="k">角色</span><span class="v">${esc(pick(S.role))}${S.title?`・${esc(S.title)}`:""}</span></div>`:""}
+        ${pick(S.yrs)?`<div class="pf-row"><span class="k">資歷</span><span class="v">${esc(pick(S.yrs))}</span></div>`:""}
+        ${pick(S.bizNow)?`<div class="pf-row"><span class="k">現況</span><span class="v">${esc(pick(S.bizNow))}</span></div>`:""}
+        ${pick(S.gen)?`<div class="pf-row"><span class="k">世代</span><span class="v">${esc(pick(S.gen))}</span></div>`:""}
+        ${S.city?`<div class="pf-row"><span class="k">據點</span><span class="v">${esc(S.city)}</span></div>`:""}
       </div>
     </div>
-    <div class="s-foot"><span>${name}</span><span>${club}</span></div></div></div>`);
+    ${list(S.skill).length?`<div class="col-h" style="margin-top:20px">可以請教他的事</div>
+    <div class="tags" style="margin-top:6px">${list(S.skill).map(x=>`<span class="tg fill">${esc(x)}</span>`).join("")}</div>`:""}
+  </div>`);
 
-  // S4 interests
-  slides.push(`<div class="slide"><div class="slide-pad">
-    <div class="s-kick">LIFE</div><h3 class="s-title">工作以外的我</h3>
-    <div class="s-body">
-      <div class="sect"><h4>最投入的興趣</h4><div class="tagrow">${list(S.hobby).map(x=>`<span class="tag">${esc(x)}</span>`).join("")||'<span class="kv">保持神秘⋯</span>'}</div></div>
-      ${list(S.mate).filter(x=>x!=="目前沒有").length?`<div class="sect"><h4>想找伴一起</h4><div class="tagrow">${list(S.mate).filter(x=>x!=="目前沒有").map(x=>`<span class="tag fill">${esc(x)}</span>`).join("")}</div></div>`:""}
-      ${list(S.topic).length?`<div class="sect"><h4>一聊就停不下來</h4><div class="tagrow">${list(S.topic).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div>`:""}
-    </div>
-    <div class="s-foot"><span>${name}</span><span>${club}</span></div></div></div>`);
+  /* ---- pull quote ---- */
+  const pq=S.punch||S.goalTxt||pick(S.belief,"");
+  if(pq) secs.push(`<div class="mg-sec" style="border-top:none; padding-top:8px">
+    <div class="pull"><p>${esc(pq)}</p><div class="by">── ${name}</div></div>
+  </div>`);
 
-  // S5 values
-  slides.push(`<div class="slide"><div class="slide-pad">
-    <div class="s-kick">VALUES</div><h3 class="s-title">我相信的事</h3>
-    <div class="s-body">
-      ${pick(S.belief)?`<p class="bigquote">${esc(pick(S.belief))}</p>`:""}
-      ${pick(S.succ)?`<div class="kv">我心中的成功 · <b>${esc(pick(S.succ))}</b></div>`:""}
-      ${list(S.expect).length?`<div class="sect"><h4>加入扶輪的期待</h4><div class="tagrow">${list(S.expect).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div>`:""}
-      ${(S.sc_join||0)>=4?`<div class="kv" style="color:var(--gold-soft)">✦ 願意投入社務、接下任務</div>`:""}
-    </div>
-    <div class="s-foot"><span>${name}</span><span>${club}</span></div></div></div>`);
+  /* ---- 04 生活誌 ---- */
+  const qa=[["咖啡或茶？",pick(S.qf4)],["早起鳥或夜貓子？",pick(S.qf1)],["放假最想？",pick(S.qf2)],["出差旅行？",pick(S.qf5)],["談生意更靠？",pick(S.qf3)],["酒量？",pick(S.wine)],["KTV 裡的你？",pick(S.song)]].filter(x=>x[1]);
+  secs.push(`<div class="mg-sec">
+    <div class="sec-no"><span class="n">04</span><span class="t">生活誌</span><span class="line"></span></div>
+    ${list(S.hobby).length?`<div class="col-h">工作以外的${name}</div>
+    <div class="tags" style="margin-top:6px">${list(S.hobby).map(x=>`<span class="tg">${esc(x)}</span>`).join("")}</div>`:""}
+    ${list(S.topic).length?`<p class="body-tx" style="margin-top:18px">想跟${name}聊得來？從<b>${esc(list(S.topic).join("、"))}</b>開場，話匣子就關不上了。</p>`:""}
+    ${qa.length?`<div class="qa-list">${qa.map(x=>`<div class="qa"><span class="q">${esc(x[0])}</span><span class="a">${esc(x[1])}</span></div>`).join("")}</div>`:""}
+  </div>`);
 
-  // S6 professional
-  slides.push(`<div class="slide"><div class="slide-pad">
-    <div class="s-kick">PROFESSION</div><h3 class="s-title">事業上的我</h3>
-    <div class="s-body">
-      <div class="kv">${[S.ind, pick(S.role), S.title].filter(Boolean).map(esc).join("　·　")||"—"}</div>
-      ${S.punch?`<p class="bigquote" style="font-size:17px">${esc(S.punch)}</p>`:""}
-      ${list(S.skill).length?`<div class="sect"><h4>可以教別人的能力</h4><div class="tagrow">${list(S.skill).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div>`:""}
-      <div style="display:flex; gap:12px">
-        ${list(S.give).length?`<div class="sect" style="flex:1"><h4>我能提供</h4><div class="tagrow">${list(S.give).slice(0,4).map(x=>`<span class="tag fill">${esc(x)}</span>`).join("")}</div></div>`:""}
-        ${list(S.want).filter(x=>x!=="還在觀望").length?`<div class="sect" style="flex:1"><h4>希望獲得</h4><div class="tagrow">${list(S.want).filter(x=>x!=="還在觀望").slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div>`:""}
-      </div>
-      ${pick(S.yrs)?`<div class="kv">專業資歷 · <b>${esc(pick(S.yrs))}</b></div>`:""}
-    </div>
-    <div class="s-foot"><span>${name}</span><span>${club}</span></div></div></div>`);
+  /* ---- 05 扶輪之緣 ---- */
+  secs.push(`<div class="mg-sec">
+    <div class="sec-no"><span class="n">05</span><span class="t">扶輪之緣</span><span class="line"></span></div>
+    <p class="body-tx">${rotaryPara()}</p>
+    <p class="body-tx" style="margin-top:14px">${futurePara()}</p>
+  </div>`);
 
-  // S7 future + closing
-  const qf = [["作息",pick(S.qf1)],["放假",pick(S.qf2)],["談生意",pick(S.qf3)],["飲品",pick(S.qf4)]].filter(x=>x[1]);
-  slides.push(`<div class="slide"><div class="slide-pad">
-    <div class="s-kick">NEXT</div><h3 class="s-title">接下來的路</h3>
-    <div class="s-body">
-      ${list(S.goal).length?`<div class="sect"><h4>1–3 年目標</h4><div class="tagrow">${list(S.goal).map(x=>`<span class="tag fill">${esc(x)}</span>`).join("")}</div></div>`:""}
-      ${S.goalTxt?`<div class="kv"><b>${esc(S.goalTxt)}</b></div>`:""}
-      ${pick(S.stuck)&&pick(S.stuck)!=="還在摸索"?`<div class="kv">目前的卡點 · <b>${esc(pick(S.stuck))}</b>　<span style="color:var(--gold-soft)">← 社友可以幫的地方</span></div>`:""}
-      ${qf.length?`<div class="sect"><h4>快問快答</h4><div class="tagrow">${qf.map(x=>`<span class="tag">${esc(x[0])}｜${esc(x[1])}</span>`).join("")}</div></div>`:""}
-      ${S.word?`<div class="sect"><h4>給社友的一句話</h4><p class="bigquote" style="font-size:17px">${esc(S.word)}</p></div>`:""}
-    </div>
-    <div class="s-foot"><span>${name}</span><span>${club}</span></div></div></div>`);
+  /* ---- 06 分類廣告 ---- */
+  const mt=list(S.mate).filter(x=>x!=="目前沒有");
+  const wt=list(S.want).filter(x=>x!=="還在觀望");
+  const cls=[];
+  if(mt.length) cls.push(["徵・同好",`${mt.join("、")}——有意者請洽本人，例會現場面談。`]);
+  if(wt.length) cls.push(["求・資源",`${wt.join("、")}。${pick(S.stuck)&&pick(S.stuck)!=="還在摸索"?`（目前卡關：${pick(S.stuck)}）`:""}`]);
+  if(list(S.give).length) cls.push(["供・免費",`${list(S.give).join("、")}——社友專屬，開口就有。`]);
+  if(cls.length) secs.push(`<div class="mg-sec">
+    <div class="sec-no"><span class="n">06</span><span class="t">分類廣告</span><span class="line"></span></div>
+    <div class="cls-grid">${cls.map(c=>`<div class="cls"><div class="cl-k">${esc(c[0])}</div><div class="cl-v">${esc(c[1])}</div></div>`).join("")}</div>
+    <p class="body-tx" style="margin-top:14px; font-size:13px; color:var(--ink-faint)">刊登免費・撮合成功請自理謝禮（一杯咖啡即可）</p>
+  </div>`);
 
-  $("#deckStrip").innerHTML = slides.join("");
-  $("#deckDots").innerHTML = slides.map((_,i)=>`<span class="ddot${i===0?" on":""}"></span>`).join("");
-  drawCover(); drawRadar(); wireDeckScroll();
+  /* ---- colophon ---- */
+  secs.push(`<div class="colophon">
+    <p class="colo-quote">${esc(S.word||"相逢即是有緣，同社便是一家")}</p>
+    <div class="colo-by">── ${name}，寫給未來的社友</div>
+    <div class="colo-meta">人物誌 THE MEMBER PROFILE・第 ${issueNo()} 期<br>
+    ROTARY CLUB・${dateLine()}・一人一期・僅供社誼交流</div>
+  </div>`);
+
+  $("#magDoc").innerHTML=secs.join("");
+  drawRadar();
 }
 
-/* ---------------- cover art (seeded generative) ---------------- */
-const DUOS = [
-  ["#16294c","#0F1D38","#D4A548"], ["#1d3a34","#0f1d1c","#D4A548"],
-  ["#33223f","#150f24","#e0b05c"], ["#3a2a1c","#1c130c","#e6c078"],
-  ["#1c3352","#0c1526","#c9a04a"], ["#402431","#1b0e15","#dfae52"],
-];
-function drawCover(){
-  const cv = $("#coverArt"); if(!cv) return;
-  const W = cv.width = 800, H = cv.height = 1160;
-  const g = cv.getContext("2d");
-  const r = rng((S.name||"")+(S.ind||"")+list(S.axis).join("")+(S.sc_dec||3));
-  const duo = DUOS[Math.floor(r()*DUOS.length)];
-  const bg = g.createLinearGradient(0,0,W,H);
-  bg.addColorStop(0,duo[0]); bg.addColorStop(1,duo[1]);
-  g.fillStyle = bg; g.fillRect(0,0,W,H);
-  // soft blobs
-  for(let i=0;i<5;i++){
-    const x=r()*W, y=r()*H*.7, rad=180+r()*320;
-    const rg = g.createRadialGradient(x,y,0,x,y,rad);
-    rg.addColorStop(0,`rgba(212,165,72,${.10+r()*.12})`); rg.addColorStop(1,"rgba(212,165,72,0)");
-    g.fillStyle=rg; g.beginPath(); g.arc(x,y,rad,0,7); g.fill();
-  }
-  // flowing arcs
-  g.lineWidth = 1.2;
-  for(let i=0;i<14;i++){
-    const y0 = r()*H;
-    g.strokeStyle = `rgba(245,239,226,${.05+r()*.09})`;
-    g.beginPath(); g.moveTo(-40,y0);
-    g.bezierCurveTo(W*.3, y0-160+r()*320, W*.7, y0-160+r()*320, W+40, y0-80+r()*160);
-    g.stroke();
-  }
-  // gold ring motif
-  const cx = W*(.62+r()*.2), cy = H*(.2+r()*.16), R = 120+r()*80;
-  g.strokeStyle = duo[2]; g.lineWidth = 2.5;
-  g.beginPath(); g.arc(cx,cy,R,0,7); g.stroke();
-  g.strokeStyle = "rgba(212,165,72,.4)";
-  g.beginPath(); g.arc(cx,cy,R*.72,r()*3, r()*3+4); g.stroke();
-  // sparkle dots
-  for(let i=0;i<60;i++){
-    g.fillStyle = `rgba(245,239,226,${.08+r()*.3})`;
-    g.beginPath(); g.arc(r()*W, r()*H, .8+r()*1.8, 0, 7); g.fill();
-  }
-}
-
-/* ---------------- radar ---------------- */
+/* ---------- radar (ink on paper) ---------- */
 function drawRadar(){
-  const cv = $("#radarCv"); if(!cv) return;
-  const g = cv.getContext("2d");
-  const W = cv.width, H = cv.height, cx = W/2, cy = H/2+8, R = 168;
-  const axes = [
-    ["分析審慎", S.sc_dec||3], ["觀察沉穩", S.sc_soc||3], ["獨立思考", S.sc_ene||3],
-    ["穩健務實", S.sc_chg||3], ["樂於利他", S.sc_give||3],
-  ];
-  const N = axes.length;
-  const pt = (i,val)=>{ const a = -Math.PI/2 + i*2*Math.PI/N; const rr = R*val/5;
-    return [cx+rr*Math.cos(a), cy+rr*Math.sin(a)]; };
-  // grid
-  g.clearRect(0,0,W,H);
-  for(let lv=1; lv<=5; lv++){
+  const cv=$("#radarCv"); if(!cv) return;
+  const g=cv.getContext("2d"); const W=cv.width,H=cv.height,cx=W/2,cy=H/2+10,R=170;
+  const axes=[["分析審慎",sc("sc_dec")],["觀察沉穩",sc("sc_soc")],["獨立思考",sc("sc_ene")],["穩健務實",sc("sc_chg")],["樂於利他",sc("sc_give")]];
+  const N=axes.length;
+  const pt=(i,val)=>{ const a=-Math.PI/2+i*2*Math.PI/N; const rr=R*val/5;
+    return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)]; };
+  for(let lv=1;lv<=5;lv++){
     g.beginPath();
     for(let i=0;i<=N;i++){ const [x,y]=pt(i%N,lv); i?g.lineTo(x,y):g.moveTo(x,y); }
-    g.strokeStyle = lv===5 ? "rgba(212,165,72,.5)" : "rgba(245,239,226,.13)";
-    g.lineWidth = lv===5?1.5:1; g.stroke();
+    g.strokeStyle=lv===5?"rgba(33,30,25,.7)":"rgba(33,30,25,.14)";
+    g.lineWidth=lv===5?1.5:1; g.stroke();
   }
   for(let i=0;i<N;i++){ const [x,y]=pt(i,5);
-    g.beginPath(); g.moveTo(cx,cy); g.lineTo(x,y); g.strokeStyle="rgba(245,239,226,.13)"; g.stroke(); }
-  // shape
+    g.beginPath(); g.moveTo(cx,cy); g.lineTo(x,y); g.strokeStyle="rgba(33,30,25,.14)"; g.stroke(); }
   g.beginPath();
-  for(let i=0;i<=N;i++){ const [x,y]=pt(i%N, axes[i%N][1]); i?g.lineTo(x,y):g.moveTo(x,y); }
+  for(let i=0;i<=N;i++){ const [x,y]=pt(i%N,axes[i%N][1]); i?g.lineTo(x,y):g.moveTo(x,y); }
   g.closePath();
-  g.fillStyle = "rgba(212,165,72,.28)"; g.fill();
-  g.strokeStyle = "#D4A548"; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle="rgba(166,67,42,.22)"; g.fill();
+  g.strokeStyle="#A6432A"; g.lineWidth=2.5; g.stroke();
   for(let i=0;i<N;i++){ const [x,y]=pt(i,axes[i][1]);
-    g.beginPath(); g.arc(x,y,5,0,7); g.fillStyle="#e8c47e"; g.fill(); }
-  // labels
-  g.font = "600 22px 'PingFang TC','Noto Sans TC',sans-serif";
+    g.beginPath(); g.arc(x,y,5,0,7); g.fillStyle="#A6432A"; g.fill();
+    g.beginPath(); g.arc(x,y,5,0,7); g.strokeStyle="#F6F1E7"; g.lineWidth=1.5; g.stroke(); }
+  g.font="600 21px 'PingFang TC','Noto Sans TC',sans-serif";
   g.textAlign="center"; g.textBaseline="middle";
-  for(let i=0;i<N;i++){ const a = -Math.PI/2 + i*2*Math.PI/N;
-    const x = cx+(R+38)*Math.cos(a), y = cy+(R+34)*Math.sin(a);
-    g.fillStyle = "rgba(245,239,226,.85)"; g.fillText(axes[i][0], x, y); }
+  for(let i=0;i<N;i++){ const a=-Math.PI/2+i*2*Math.PI/N;
+    const x=cx+(R+40)*Math.cos(a), y=cy+(R+34)*Math.sin(a);
+    g.fillStyle="rgba(33,30,25,.8)"; g.fillText(axes[i][0],x,y); }
 }
 
-/* ---------------- deck nav / tools ---------------- */
-let curSlide = 0;
-function wireDeckScroll(){
-  const strip = $("#deckStrip");
-  strip.addEventListener("scroll", ()=>{
-    const kids = [...strip.children];
-    const mid = strip.scrollLeft + strip.clientWidth/2;
-    let best = 0, bd = 1e9;
-    kids.forEach((k,i)=>{ const c = k.offsetLeft + k.offsetWidth/2; const d = Math.abs(c-mid); if(d<bd){bd=d;best=i;} });
-    if(best!==curSlide){ curSlide = best;
-      document.querySelectorAll(".ddot").forEach((d,i)=>d.classList.toggle("on", i===curSlide)); }
-  }, {passive:true});
-}
-
-function exportSlide(){
-  const sl = $("#deckStrip").children[curSlide]; if(!sl) return;
-  toast("正在產生圖片⋯");
-  html2canvas(sl, {scale:2, backgroundColor:null, useCORS:true}).then(cv=>{
-    const a = document.createElement("a");
-    a.download = `人物誌_${S.name||"我"}_${curSlide+1}.png`;
-    a.href = cv.toDataURL("image/png"); a.click();
-    toast("已下載這一頁 ✓");
+/* ---------- tools ---------- */
+function exportMag(){
+  toast("正在出刊，稍候⋯");
+  const node=$("#magDoc");
+  html2canvas(node,{scale:1.6,backgroundColor:"#F6F1E7",useCORS:true}).then(cv=>{
+    const a=document.createElement("a");
+    a.download=`人物誌_${S.name||"我"}_第${issueNo()}期.png`;
+    a.href=cv.toDataURL("image/png"); a.click();
+    toast("本期已下載 ✓");
   }).catch(()=>toast("匯出失敗，改用截圖也可以"));
 }
-
 function copyAnswers(){
-  const L = [];
-  L.push(`【新社員 AI 人物誌】${S.name||""}${S.nick?"（"+S.nick+"）":""}`);
+  const L=[`【扶輪人物誌】${S.name||""}${S.nick?"（"+S.nick+"）":""}`];
   const add=(k,v)=>{ if(v&&String(v).length) L.push(k+"："+(Array.isArray(v)?v.join("、"):v)); };
   add("世代",pick(S.gen)); add("縣市",S.city);
-  add("人生主軸",S.axis); add("轉捩點",pick(S.turn)); add("故事",S.story); add("想被理解",seenText());
-  add("決策(1直覺-5分析)",S.sc_dec); add("社交(1帶動-5觀察)",S.sc_soc); add("能量(1互動-5獨思)",S.sc_ene);
-  add("變化(1冒險-5穩健)",S.sc_chg); add("利他(1-5)",S.sc_give); add("朋友眼中",friendText());
-  add("興趣",S.hobby); add("想找伴",S.mate); add("話題",S.topic);
-  add("信念",pick(S.belief)); add("成功觀",pick(S.succ)); add("期待",S.expect); add("投入度(1-5)",S.sc_join);
-  add("產業",S.ind); add("角色",pick(S.role)); add("職稱",S.title); add("專長",S.skill); add("專業金句",S.punch); add("資歷",pick(S.yrs));
+  add("人生主軸",S.axis); add("轉捩點",pick(S.turn)); add("人生時刻",pick(S.stage)); add("故事",S.story); add("想被理解",seenText());
+  add("決策1-5",S.sc_dec); add("社交1-5",S.sc_soc); add("能量1-5",S.sc_ene); add("變化1-5",S.sc_chg);
+  add("情感1-5",S.sc_emo); add("金錢1-5",S.sc_money); add("面子1-5",S.sc_face); add("時間1-5",S.sc_time); add("利他1-5",S.sc_give);
+  add("信念",pick(S.belief)); add("成功觀",pick(S.succ)); add("朋友眼中",friendText()); add("衝突",pick(S.conflict)); add("吃虧觀",pick(S.loss));
+  add("興趣",S.hobby); add("找伴",S.mate); add("話題",S.topic); add("酒量",pick(S.wine)); add("KTV",pick(S.song));
+  add("產業",S.ind); add("角色",pick(S.role)); add("職稱",S.title); add("資歷",pick(S.yrs)); add("事業現況",pick(S.bizNow)); add("專長",S.skill); add("金句",S.punch);
   add("可提供",S.give); add("想獲得",S.want);
-  add("目標",S.goal); add("目標一句話",S.goalTxt); add("卡點",pick(S.stuck));
-  add("快答",[pick(S.qf1),pick(S.qf2),pick(S.qf3),pick(S.qf4)].filter(Boolean));
+  add("期待",S.expect); add("契機",whyText()); add("投入1-5",S.sc_join); add("一年後",pick(S.year1));
+  add("目標",S.goal); add("目標一句",S.goalTxt); add("卡點",pick(S.stuck));
+  add("快答",[pick(S.qf1),pick(S.qf2),pick(S.qf3),pick(S.qf4),pick(S.qf5)].filter(Boolean));
   add("給社友的話",S.word);
-  const txt = L.join("\n");
-  (navigator.clipboard?.writeText(txt) || Promise.reject()).then(
-    ()=>toast("已複製 ✓ 貼到社團 LINE 群就能回傳"),
-    ()=>{ prompt("長按複製你的回答：", txt); });
+  const txt=L.join("\n");
+  (navigator.clipboard?.writeText(txt)||Promise.reject()).then(
+    ()=>toast("已複製 ✓ 貼到社團 LINE 群即可回傳"),
+    ()=>{ prompt("長按複製你的回答：",txt); });
 }
-
 function restart(){
-  if(confirm("重新填寫會清除目前的回答，確定嗎？")){
-    S = {}; save(); cur = 0; show("#viewWizard"); renderStep();
-  }
+  if(confirm("重新填寫會清除目前的回答，確定嗎？")){ S={}; save(); cur=0; show("#viewWizard"); renderStep(); }
 }
-
 function toast(msg){
-  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2400);
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400);
 }
 
-/* ---------------- landing art ---------------- */
-(function(){
-  const cv = $("#homeArt");
-  const W = cv.width = innerWidth*devicePixelRatio, H = cv.height = innerHeight*devicePixelRatio;
-  const g = cv.getContext("2d");
-  const r = rng("rotary-home");
-  g.fillStyle = "#0F1D38"; g.fillRect(0,0,W,H);
-  for(let i=0;i<4;i++){
-    const x=r()*W, y=r()*H, rad=(200+r()*380)*devicePixelRatio;
-    const rg=g.createRadialGradient(x,y,0,x,y,rad);
-    rg.addColorStop(0,`rgba(212,165,72,${.07+r()*.08})`); rg.addColorStop(1,"rgba(0,0,0,0)");
-    g.fillStyle=rg; g.beginPath(); g.arc(x,y,rad,0,7); g.fill();
-  }
-  g.lineWidth = devicePixelRatio;
-  for(let i=0;i<12;i++){
-    const y0=r()*H; g.strokeStyle=`rgba(245,239,226,${.04+r()*.06})`;
-    g.beginPath(); g.moveTo(-40,y0);
-    g.bezierCurveTo(W*.3,y0-200+r()*400, W*.7,y0-200+r()*400, W+40, y0-100+r()*200);
-    g.stroke();
-  }
-  const cx=W*.78, cy=H*.2, R=W*.1;
-  g.strokeStyle="rgba(212,165,72,.6)"; g.lineWidth=2*devicePixelRatio;
-  g.beginPath(); g.arc(cx,cy,R,0,7); g.stroke();
-})();
-
-/* restore mid-way draft: stay on landing; wizard picks up S automatically */
+/* ---------- landing date ---------- */
+(function(){ const d=new Date(); $("#homeDate").textContent=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}`; })();
 </script>
 </body>
 </html>
