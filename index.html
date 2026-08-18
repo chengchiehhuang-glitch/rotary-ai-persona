@@ -235,10 +235,29 @@
     padding:12px 24px; box-shadow:0 12px 34px rgba(0,0,0,.3); transition:transform .3s ease; pointer-events:none}
   .toast.show{transform:translateX(-50%) translateY(0)}
 
+  /* ---- 續填 / 重來 確認卡（防止共用裝置沿用他人回答） ---- */
+  .resume{position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center;
+    padding:24px; background:rgba(33,30,25,.55)}
+  .resume.on{display:flex}
+  .resume-card{background:var(--paper); border:1px solid var(--ink); box-shadow:6px 6px 0 var(--ink);
+    max-width:420px; width:100%; padding:30px 26px 26px}
+  .resume-kick{font-family:var(--sans); font-size:11px; letter-spacing:.28em; color:var(--rust); margin-bottom:10px}
+  .resume-card h3{font-family:var(--serif); font-size:23px; font-weight:900; letter-spacing:.04em; margin:0 0 12px; line-height:1.5}
+  .resume-card p{font-size:14.5px; line-height:1.85; color:var(--ink-soft); margin:0}
+  .resume-who{border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    margin:16px 0 20px; padding:13px 0; font-family:var(--serif); font-size:16.5px; font-weight:700}
+  .resume-who b{color:var(--rust)}
+  .resume-btns{display:flex; flex-direction:column; gap:10px}
+  .resume-btns button{font-family:var(--sans); font-size:16px; font-weight:700; padding:15px 10px;
+    letter-spacing:.04em; border:1px solid var(--ink); background:var(--paper); color:var(--ink)}
+  .resume-btns .go{background:var(--rust); color:#FBF6EB; border-color:var(--rust); box-shadow:3px 3px 0 var(--ink)}
+  .resume-btns button:active{transform:translate(1px,1px)}
+  .resume-note{font-size:12px!important; color:var(--ink-faint)!important; line-height:1.8; margin-top:16px!important; letter-spacing:.04em}
+
   @media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important} }
   @media print{
     body{background:#fff}
-    .topbar,.tools,.toast{display:none!important}
+    .topbar,.tools,.toast,.resume{display:none!important}
     .mg-sec,.mg-cover{page-break-inside:avoid}
   }
 </style>
@@ -304,6 +323,21 @@
       <button class="tool ghost" disabled title="即將推出">✦ AI 深度撰稿 · 籌備中</button>
       <button class="tool ghost" onclick="restart()">↺ 重新填寫</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ 續填 / 重來 確認 ============ -->
+<div class="resume" id="resumeGate">
+  <div class="resume-card">
+    <div class="resume-kick">EDITOR'S NOTE</div>
+    <h3>這支手機裡，有一份還沒完成的訪談</h3>
+    <p>如果這不是你本人填的（例如手機剛借給社友用過），請按「重新開始」，以免把別人的回答當成自己的。</p>
+    <div class="resume-who" id="resumeWho"></div>
+    <div class="resume-btns">
+      <button class="go" onclick="resumeGo()">接續填寫</button>
+      <button onclick="resumeFresh()">重新開始（清除上次回答）</button>
+    </div>
+    <p class="resume-note">回答只留在這支手機的瀏覽器裡，不會跟著網址走。把網址轉發給社友，他打開的會是空白問卷。</p>
   </div>
 </div>
 
@@ -433,7 +467,30 @@ function rng(seedStr){
 }
 
 /* ---------- wizard engine ---------- */
-function startWizard(){ show("#viewWizard"); renderStep(); }
+function savedCount(){
+  let n=0;
+  for(const k in S){
+    const v=S[k];
+    if(v===null||v===undefined||v==="") continue;
+    if(Array.isArray(v)&&v.length===0) continue;
+    n++;
+  }
+  return n;
+}
+function startWizard(){
+  if(savedCount()>0){ showResumeGate(); return; }
+  show("#viewWizard"); renderStep();
+}
+function showResumeGate(){
+  const who=String(S.name||"").trim();
+  $("#resumeWho").innerHTML = who
+    ? `上次填答者：<b>${esc(who)}</b>　·　已回答 ${savedCount()} 項`
+    : `上次未留姓名　·　已回答 ${savedCount()} 項`;
+  $("#resumeGate").classList.add("on");
+}
+function closeResumeGate(){ $("#resumeGate").classList.remove("on"); }
+function resumeGo(){ closeResumeGate(); show("#viewWizard"); renderStep(); }
+function resumeFresh(){ S={}; cur=0; save(); closeResumeGate(); show("#viewWizard"); renderStep(); }
 function renderStep(){
   const st=STEPS[cur];
   $("#stepNo").textContent=(cur+1)+" / "+STEPS.length;
